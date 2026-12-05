@@ -277,7 +277,7 @@ const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Mat
 
 /* ---------- the six shakes for the head-to-head questions ---------- */
 const SHAKES = {
-  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=11"], size:"14oz", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
+  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=12"], size:"14oz", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
   alani:   {name:"Alani Nu Protein Shake",      imgs:["img/c_alani.webp"],    size:"12oz", cal:"160", pro:"30g", sug:"3g total / 2g added", swt:"Sucralose, ace-K", extra:"None"},
   vital:   {name:"Vital Proteins Collagen & Protein", imgs:["img/c_vital.webp"], size:"11oz", cal:"Not listed", pro:"30g (10g collagen)", sug:"0g added", swt:"No artificial sweeteners", extra:"10g collagen"},
   boost:   {name:"Boost Women",                 imgs:["img/c_boost.webp"],    size:"8oz",  cal:"180", pro:"15g", sug:"Not listed", swt:"Sucralose (plus carrageenan)", extra:"Iron"},
@@ -339,7 +339,7 @@ const S = [
     ["ing_protein","High protein (30g+)"],["ing_lowcal","Low calories"],["ing_lowsugar","Low sugar"],["ing_noartificial","No artificial sweeteners"],["ing_short","Short, simple ingredient list"],["ing_lactose","Lactose-free (no bloating)"],["ing_collagen","Collagen peptides","hair, skin, nails, joints"],["ing_iron","Iron + vitamin C","energy, fewer tired days"],["ing_probiotic","Probiotics","gut health"],["ing_creamy","Thick, creamy texture"],["ing_shelf","Doesn't need the fridge until opened"]]},
   {id:"avoid", t:"Any of these make you put a shake back on the shelf?", h:"Check all that apply.", type:"multi", req:1, o:["High calories (200+)","5g+ total sugar","Any added sugar","Less than 15g protein","Artificial sweeteners (sucralose, ace-K)","Carrageenan","Gums","Seed oils","Dairy or lactose","Long ingredient list","None of these"]},
   {id:"protein_amt", t:"How much protein would you want in one bottle?", h:"Check all that apply.", type:"multi", req:1, o:["15–20g","25–30g","40g","50g","Depends on the day"]},
-  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp?v=9","Creatine + Electrolytes sticks"],["img/l_gummies.webp?v=9","Creatine gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]},
+  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp?v=9","Creatine + Electrolytes sticks"],["img/l_gummies.webp?v=12","Creatine gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]},
  ]},
  {id:"look", tab:"Look test", kick:"Part 4 of 10", title:"Judge them by <em>the look</em>", sub:"Don't think about taste, price or ingredients. Just the packaging.", qs:[
   {id:"look_pick", t:"Based ONLY on how it looks, which one would you buy?", type:"imgpick", req:1, items:"look"},
@@ -454,7 +454,7 @@ function renderQ(q, n){
 function symbol(){ try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur().code}).formatToParts(0).find(p=>p.type==="currency").value; } catch(e){ return "$"; } }
 function showcase(kind){
   if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$4.25 a shake</strong> ($101.99 a box). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">Lovely 50g (the bigger red bottle) is $4.99 a shake with a subscription and $7 for a one-time order or single bottle.</p>`;
-  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=11" alt="Lovely 30g pink 14oz bottle next to the Lovely 50g red 16oz bottle"></figure><figure class="stage"><img src="img/l_lineup.webp?v=11" alt="Lovely lineup: four pink 30g bottles and the red 50g bottle"></figure></div>
+  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=12" alt="Lovely 30g pink 14oz bottle next to the Lovely 50g red 16oz bottle"></figure><figure class="stage"><img src="img/l_lineup.webp?v=12" alt="Lovely lineup: four pink 30g bottles and the red 50g bottle"></figure></div>
   <div class="show"><div class="photo"><img src="img/l_reformer.webp" alt="Lovely at a reformer Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp" alt="Lovely after a mat class" loading="lazy"></div></div>`;
   if (kind==="fridge") return `<div class="concept"><div class="photo"><img src="img/l_fridge.webp" alt="A Lovely fridge after a Pilates class: tap your pass, grab a cold shake"></div><div class="phones"><img src="img/l_pass.webp" alt="Lovely Pass with QR code"><img src="img/l_map.webp" alt="Map of nearby Lovely fridges"></div></div>
   <ol class="how"><li><b>Join in the Lovely app</b>Pick a plan, card on file.</li><li><b>Find a fridge</b>At studios, gyms, campuses and more, on a map.</li><li><b>Tap your Lovely Pass</b>The door unlocks and you grab a cold shake. Auto checkout in seconds.</li><li><b>Or get boxes delivered</b>A 24-pack of your flavors every 2 or 4 weeks, on the same pass.</li></ol>
@@ -470,7 +470,7 @@ function render(){
       <div><p class="kick">Lovely taste panel</p><h1>Help us build the shake <em>you'd actually want.</em></h1></div>
       <p class="lead">Lovely is the protein shake you actually want to drink: premium, and it tastes like a milkshake. Before we launch, we want your honest take on the look, the taste you're after, the price, and where you'd want to grab one.</p>
       <div class="facts"><span>About 5 minutes</span><span>10 quick parts</span><span>Anonymous</span><span>Free sample for early access</span></div>
-      <div class="stage"><img src="img/l_lineup.webp?v=11" alt="Lovely bottles: pink 30g and red 50g"></div>
+      <div class="stage"><img src="img/l_lineup.webp?v=12" alt="Lovely bottles: pink 30g and red 50g"></div>
       <div><button class="btn big" id="start" type="button">${Object.keys(A).length?"Pick up where you left off":"Start the survey"} →</button></div>
     </section>`;
     $("#start").onclick = () => go(0);
@@ -588,7 +588,7 @@ function renderDone(){
   $("#app").innerHTML = `<section class="screen done-card">
     <p class="kick">All done</p><h1>Thank you, <em>truly.</em></h1>
     <p class="lead" style="color:var(--muted);max-width:30em">Your answers go straight into how Lovely looks, tastes and gets to you. ${A.email?"We'll email you when early access opens.":""}</p>
-    <div class="stage"><img src="img/l_sizes.webp?v=11" alt=""></div>
+    <div class="stage"><img src="img/l_sizes.webp?v=12" alt=""></div>
     ${window.__swellPreview?'<p class="small">Preview mode: this response was not recorded. Connect the Google Sheet to start collecting.</p>':""}
   </section>`;
   header();
