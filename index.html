@@ -277,7 +277,7 @@ const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Mat
 
 /* ---------- the six shakes for the head-to-head questions ---------- */
 const SHAKES = {
-  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp"], size:"14oz", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
+  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=9"], size:"14oz", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
   alani:   {name:"Alani Nu Protein Shake",      imgs:["img/c_alani.webp"],    size:"12oz", cal:"160", pro:"30g", sug:"3g total / 2g added", swt:"Sucralose, ace-K", extra:"None"},
   vital:   {name:"Vital Proteins Collagen & Protein", imgs:["img/c_vital.webp"], size:"11oz", cal:"Not listed", pro:"30g (10g collagen)", sug:"0g added", swt:"No artificial sweeteners", extra:"10g collagen"},
   boost:   {name:"Boost Women",                 imgs:["img/c_boost.webp"],    size:"8oz",  cal:"180", pro:"15g", sug:"Not listed", swt:"Sucralose (plus carrageenan)", extra:"Iron"},
@@ -339,7 +339,7 @@ const S = [
     ["ing_protein","High protein (30g+)"],["ing_lowcal","Low calories"],["ing_lowsugar","Low sugar"],["ing_noartificial","No artificial sweeteners"],["ing_short","Short, simple ingredient list"],["ing_lactose","Lactose-free (no bloating)"],["ing_collagen","Collagen peptides","hair, skin, nails, joints"],["ing_iron","Iron + vitamin C","energy, fewer tired days"],["ing_probiotic","Probiotics","gut health"],["ing_creamy","Thick, creamy texture"],["ing_shelf","Doesn't need the fridge until opened"]]},
   {id:"avoid", t:"Any of these make you put a shake back on the shelf?", h:"Check all that apply.", type:"multi", req:1, o:["High calories (200+)","5g+ total sugar","Any added sugar","Less than 15g protein","Artificial sweeteners (sucralose, ace-K)","Carrageenan","Gums","Seed oils","Dairy or lactose","Long ingredient list","None of these"]},
   {id:"protein_amt", t:"How much protein would you want in one bottle?", h:"Check all that apply.", type:"multi", req:1, o:["15–20g","25–30g","40g","50g","Depends on the day"]},
-  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp","Creatine + Electrolytes sticks"],["img/l_gummies.webp","Creatine gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]},
+  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp?v=9","Creatine + Electrolytes sticks"],["img/l_gummies.webp?v=9","Creatine gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]},
  ]},
  {id:"look", tab:"Look test", kick:"Part 4 of 10", title:"Judge them by <em>the look</em>", sub:"Don't think about taste, price or ingredients. Just the packaging.", qs:[
   {id:"look_pick", t:"Based ONLY on how it looks, which one would you buy?", type:"imgpick", req:1, items:"look"},
@@ -454,7 +454,7 @@ function renderQ(q, n){
 function symbol(){ try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur().code}).formatToParts(0).find(p=>p.type==="currency").value; } catch(e){ return "$"; } }
 function showcase(kind){
   if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$4.25 a shake</strong> ($101.99 a box). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">Lovely 50g (the bigger red bottle) is $4.99 a shake with a subscription and $7 for a one-time order or single bottle.</p>`;
-  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp" alt="Lovely 30g pink 14oz bottle next to the Lovely 50g red 16oz bottle"></figure><figure class="stage"><img src="img/l_lineup.webp" alt="Lovely lineup: four pink 30g bottles and the red 50g bottle"></figure></div>
+  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=9" alt="Lovely 30g pink 14oz bottle next to the Lovely 50g red 16oz bottle"></figure><figure class="stage"><img src="img/l_lineup.webp?v=9" alt="Lovely lineup: four pink 30g bottles and the red 50g bottle"></figure></div>
   <div class="show"><div class="photo"><img src="img/l_reformer.webp" alt="Lovely at a reformer Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp" alt="Lovely after a mat class" loading="lazy"></div></div>`;
   if (kind==="fridge") return `<div class="concept"><div class="photo"><img src="img/l_fridge.webp" alt="A Lovely fridge after a Pilates class: tap your pass, grab a cold shake"></div><div class="phones"><img src="img/l_pass.webp" alt="Lovely Pass with QR code"><img src="img/l_map.webp" alt="Map of nearby Lovely fridges"></div></div>
   <ol class="how"><li><b>Join in the Lovely app</b>Pick a plan, card on file.</li><li><b>Find a fridge</b>At studios, gyms, campuses and more, on a map.</li><li><b>Tap your Lovely Pass</b>The door unlocks and you grab a cold shake. Auto checkout in seconds.</li><li><b>Or get boxes delivered</b>A 24-pack of your flavors every 2 or 4 weeks, on the same pass.</li></ol>
@@ -470,7 +470,7 @@ function render(){
       <div><p class="kick">Lovely taste panel</p><h1>Help us build the shake <em>you'd actually want.</em></h1></div>
       <p class="lead">Lovely is the protein shake you actually want to drink: premium, and it tastes like a milkshake. Before we launch, we want your honest take on the look, the taste you're after, the price, and where you'd want to grab one.</p>
       <div class="facts"><span>About 5 minutes</span><span>10 quick parts</span><span>Anonymous</span><span>Free sample for early access</span></div>
-      <div class="stage"><img src="img/l_lineup.webp" alt="Lovely bottles: pink 30g and red 50g"></div>
+      <div class="stage"><img src="img/l_lineup.webp?v=9" alt="Lovely bottles: pink 30g and red 50g"></div>
       <div><button class="btn big" id="start" type="button">${Object.keys(A).length?"Pick up where you left off":"Start the survey"} →</button></div>
     </section>`;
     $("#start").onclick = () => go(0);
@@ -588,7 +588,7 @@ function renderDone(){
   $("#app").innerHTML = `<section class="screen done-card">
     <p class="kick">All done</p><h1>Thank you, <em>truly.</em></h1>
     <p class="lead" style="color:var(--muted);max-width:30em">Your answers go straight into how Lovely looks, tastes and gets to you. ${A.email?"We'll email you when early access opens.":""}</p>
-    <div class="stage"><img src="img/l_sizes.webp" alt=""></div>
+    <div class="stage"><img src="img/l_sizes.webp?v=9" alt=""></div>
     ${window.__swellPreview?'<p class="small">Preview mode: this response was not recorded. Connect the Google Sheet to start collecting.</p>':""}
   </section>`;
   header();
@@ -614,6 +614,23 @@ render();
 })();
 </script>
 <script>
+/* #lifeislovely anywhere in the page text gets the hashtag look */
+(function () {
+  function wrap(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!/#lifeislovely/i.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest(".hash,.lvh,script,style,textarea,title,svg")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var list = [], n; while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var parts = t.nodeValue.split(/(#lifeislovely)/i), f = document.createDocumentFragment();
+      parts.forEach(function (x) { if (!x) return; if (/^#lifeislovely$/i.test(x)) { var s = document.createElement("span"); s.className = "lvh"; s.textContent = x; f.appendChild(s); } else f.appendChild(document.createTextNode(x)); });
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  function go() { wrap(document.body); new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1) wrap(x); else if (x.nodeType === 3 && x.parentElement) wrap(x.parentElement); }); }); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
 /* Lovely color cycle: every pink in the site's own styling slowly shifts to the 50g coral red and back.
    Product photos and bottles are images, so they keep their real colors. Respects reduced motion. */
 (function () {
@@ -713,8 +730,36 @@ render();
       d.style.backgroundSize = pick(cs.backgroundSize); d.style.backgroundPosition = pick(cs.backgroundPosition); d.style.backgroundRepeat = pick(cs.backgroundRepeat); d.style.backgroundAttachment = pick(cs.backgroundAttachment);
     });
   }
+  /* pink-scheme pictures (the app screenshots; the fridge photos keep their real colors): a red copy of each fades in on top, in step with the cycle.
+     Product bottles and packs are left alone on purpose: pink means 30g, red means 50g. */
+  var IMG_RX = /img\/(l_pass|l_map)\.webp/;
+  function syncImg(im) {
+    var o = im.__lvi; if (!o) return;
+    if (!im.offsetWidth || !im.isConnected) { o.style.display = "none"; return; }
+    var cs = getComputedStyle(im);
+    o.style.display = "block";
+    o.style.left = im.offsetLeft + "px"; o.style.top = im.offsetTop + "px";
+    o.style.width = im.offsetWidth + "px"; o.style.height = im.offsetHeight + "px";
+    o.style.objectFit = cs.objectFit; o.style.objectPosition = cs.objectPosition;
+    o.style.borderRadius = cs.borderRadius; o.style.transform = cs.transform === "none" ? "" : cs.transform; o.style.transformOrigin = cs.transformOrigin;
+    o.style.filter = cs.filter === "none" ? "" : cs.filter; o.style.clipPath = cs.clipPath === "none" ? "" : cs.clipPath;
+  }
+  var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { syncImg(e.target); }); }) : null;
+  function pics() {
+    [].forEach.call(document.querySelectorAll("img:not(.lv-red-img)"), function (im) {
+      var src = im.getAttribute("src") || "", m = src.match(IMG_RX); if (!m || im.__lvi) return;
+      var par = im.parentNode; if (!par || par.nodeType !== 1) return;
+      if (getComputedStyle(par).position === "static") par.style.position = "relative";
+      var o = document.createElement("img"); o.className = "lv-red-img"; o.alt = ""; o.setAttribute("aria-hidden", "true"); o.decoding = "async";
+      if (im.loading) o.loading = im.loading;
+      o.src = src.replace(IMG_RX, "img/$1_red.webp").replace(/\?v=\d+/, "") + "?v=1";
+      im.insertAdjacentElement("afterend", o); im.__lvi = o;
+      syncImg(im); if (ro) ro.observe(im); im.addEventListener("load", function () { syncImg(im); });
+    });
+  }
+  addEventListener("resize", function () { [].forEach.call(document.querySelectorAll("img"), function (im) { if (im.__lvi) syncImg(im); }); });
   var st2 = document.createElement("style");
-  st2.textContent = "html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
   document.head.appendChild(st2);
   function run() {
     [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
@@ -724,22 +769,31 @@ render();
     });
   }
   /* the phone's status-bar strip and the browser tint follow the cycle too */
-  var meta = document.querySelector('meta[name="theme-color"]');
+  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f4cfd6"; document.head.appendChild(meta); }
   function tick() {
     var lv = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lv")) || 0;
     var a = [244, 207, 214], b = [217, 80, 63], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });
     var hex = "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("");
     if (meta && meta.content !== hex) meta.content = hex;
+    /* real elements with plain colors, so phone browsers that tint their top bar from the page see the change */
+    var R = document.documentElement;
+    if (R.__lvHex !== hex) { R.__lvHex = hex; R.style.setProperty("background-color", hex, "important");
+      var top = document.getElementById("lv-top");
+      if (!top && document.body) { top = document.createElement("div"); top.id = "lv-top"; top.setAttribute("aria-hidden", "true"); top.style.cssText = "position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);z-index:101;pointer-events:none"; document.body.insertBefore(top, document.body.firstChild); }
+      if (top) top.style.backgroundColor = hex; }
   }
   setInterval(tick, 150);
-  function go() { run(); satin(); tick(); }
+  var lvImgs = function () { return document.querySelectorAll(".lv-red-img"); };
+  setInterval(function () { [].forEach.call(lvImgs(), function (o) { var im = o.previousElementSibling; if (im && im.__lvi === o) syncImg(im); }); }, 400);
+  function go() { run(); satin(); pics(); tick(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(satin, 200); });
   /* inline styles written later by scripts (cards, sheets, toasts) */
+  var pt; addEventListener("load", pics);
   var mo = new MutationObserver(function (ms) {
     ms.forEach(function (m) {
       if (m.type === "attributes") { if (m.target.style) fixStyle(m.target.style); return; }
-      m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.style) fixStyle(n.style); if (n.querySelectorAll) [].forEach.call(n.querySelectorAll("[style]"), function (el) { fixStyle(el.style); }); });
+      m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.tagName === "IMG" || (n.querySelector && n.querySelector("img"))) { clearTimeout(pt); pt = setTimeout(pics, 60); } if (n.style) fixStyle(n.style); if (n.querySelectorAll) [].forEach.call(n.querySelectorAll("[style]"), function (el) { fixStyle(el.style); }); });
     });
   });
   addEventListener("load", function () { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] }); });
