@@ -321,7 +321,7 @@ const S = [
   {id:"income", t:"Roughly, what's your personal yearly income?", h:"Optional. Shown in your currency.", type:"single", o:["Under $25k","$25k–50k","$50k–75k","$75k–100k","$100k–150k","$150k+","Prefer not to say"]},
   {id:"workout", t:"How often do you work out?", type:"single", req:1, o:["Rarely or never","1–2 times a week","3–4 times a week","5+ times a week"]},
   {id:"workout_type", t:"What kind of workouts do you do?", h:"Check all that apply.", type:"multi", o:["Weightlifting","Pilates or reformer","Running","CrossFit","Hyrox","Yoga","Group classes (HIIT, Orangetheory, F45)","Cycling or spin","Team sports","Walking or hiking","None"]},
-  {id:"goal", t:"What are your health goals right now?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Lose weight or stay lean","Build muscle","Tone up","Maintain and feel good","More energy","Not focused on it"]}
+  {id:"goal", t:"What are your health goals right now?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Get or stay lean","Build muscle","Tone up","Maintain and feel good","More energy","Not focused on it"]}
  ]},
  {id:"habits", tab:"Your shakes", kick:"Part 2 of 10", title:"Your protein <em>habits</em>", sub:"Powder or ready-to-drink bottles both count.", qs:[
   {id:"freq", t:"How often do you drink protein shakes?", type:"single", req:1, o:["Never","A few times a year","1–3 times a month","1–2 times a week","3–5 times a week","Every day"]},
@@ -360,7 +360,16 @@ const S = [
   {id:"change", t:"If you could change ONE thing about the look, what would it be?", type:"text", ph:"Color, bottle shape, logo, font…"}
  ]},
  {id:"price", tab:"Pricing", kick:"Part 7 of 10", title:"What's it <em>worth</em> to you?", sub:"Here's how buying Lovely would work. Every box is a 24-pack, and you can mix flavors and sizes.", show:"price", qs:[
-  {id:"buy_how", t:"How would you most likely buy Lovely?", type:"single", req:1, o:["Subscribe & save (24-pack every 2 or 4 weeks)","A one-time 24-pack now and then","Only single bottles from a Lovely fridge","I wouldn't buy it"]},
+  {id:"buy_how", t:"How would you most likely buy Lovely?", type:"single", req:1, o:["Subscribe & save (delivered every 2 or 4 weeks)","A one-time 24-pack now and then","Only single bottles from a Lovely fridge","I wouldn't buy it"]},
+  {id:"pack_size", t:"If you subscribed, would you usually get a 12-pack or a 24-pack?", h:"Both ship every 2 or 4 weeks. Free shipping on 24-packs.", type:"single", req:1, o:["12-pack","24-pack","Depends on the month","I wouldn't subscribe"], showIf:a=>a.buy_how && a.buy_how!=="I wouldn't buy it"},
+  {id:"why_12", t:"Why a 12-pack?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["24 is more than I'd drink","I'd drink a few a week, not daily","Lower cost per order","I want to try it before committing to more","Not enough fridge or pantry space","I'd rather switch flavors more often","24 feels like a big commitment"], showIf:a=>a.pack_size==="12-pack"},
+  {id:"why_not_24", t:"What would get you to choose the 24-pack instead?", h:"Check all that apply.", type:"multi", req:1, o:["A bigger discount per bottle","Free shipping (24-packs already ship free)","Mixing flavors in one box","Splitting a box with a friend or partner","Trying it first and loving it","Two 12-packs shipped 2 weeks apart","Nothing, 12 is right for me"], showIf:a=>a.pack_size==="12-pack"},
+  {id:"why_24", t:"Why a 24-pack?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Better price per bottle","Free shipping","I'd drink one most days","Fewer orders to think about","Sharing with a partner or roommate","Stocking up so I never run out","Mixing lots of flavors in one box"], showIf:a=>a.pack_size==="24-pack"},
+  {id:"last_24", t:"How long would a 24-pack last you?", type:"single", req:1, o:["Under 2 weeks","About 2 weeks","3–4 weeks","More than a month"], showIf:a=>a.pack_size==="24-pack"},
+  {id:"depends_on", t:"What would it depend on?", h:"Check all that apply.", type:"multi", req:1, o:["My budget that month","My training schedule","Travel","How many I have left","Whether I'm trying a new flavor","Whether I'm sharing"], showIf:a=>a.pack_size==="Depends on the month"},
+  {id:"why_no_sub", t:"Why wouldn't you subscribe?", h:"Check all that apply.", type:"multi", req:1, o:["I don't like subscriptions","I'd want to try it first","Too expensive","I don't drink shakes often enough","Worried it's hard to skip or cancel","I'd rather buy in stores","Not enough storage space"], showIf:a=>a.pack_size==="I wouldn't subscribe"},
+  {id:"what_sub", t:"What would make you subscribe?", h:"Check all that apply.", type:"multi", req:1, o:["A free sample first","A discount on my first box","A lower price per bottle","Skip, pause or cancel anytime in one tap","Mixing flavors in one box","Free shipping on any size","Rewards points toward free shakes","Nothing would"], showIf:a=>a.pack_size==="I wouldn't subscribe"},
+  {id:"cancel_risk", t:"What would make you cancel a subscription?", h:"Check all that apply.", type:"multi", req:1, o:["Getting bored of the flavors","Bottles piling up","The price going up","Hard to skip a delivery","The taste changing","Finding something cheaper","Nothing really"], showIf:a=>["12-pack","24-pack","Depends on the month"].includes(a.pack_size)},
   {id:"intent_sub", t:"At $4.25 a shake ($101.99 for a 24-pack), how likely are you to subscribe?", type:"scale", n:10, req:1, lo:"Hard no", hi:"Very likely"},
   {id:"price_box24", t:"What's the most you'd pay for a 24-pack of Lovely?", h:"That's 24 bottles, about 2 to 4 weeks of shakes.", type:"single", req:1, o:["Under $80","$80–94","$95–109","$110–124","$125+"]},
   {id:"vs_fairlife", t:"If you liked Lovely more than fairlife Core Power, how much more would you pay per bottle?", type:"single", req:1, o:["Nothing more","Up to $0.25 more","Up to $0.50 more","Up to $1 more","$1+ more"]}
@@ -498,10 +507,10 @@ document.addEventListener("click", e => {
     const q = findQ(qid); const v = d.v;
     if (q.type==="multi"){
       let cur = Array.isArray(A[qid]) ? A[qid].slice() : [];
-      const exclusive = /^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it)$/.test(v);
+      const exclusive = /^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me)$/.test(v);
       if (cur.includes(v)) cur = cur.filter(x=>x!==v);
       else {
-        if (exclusive) cur = [v]; else cur = cur.filter(x=>!/^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it)$/.test(x));
+        if (exclusive) cur = [v]; else cur = cur.filter(x=>!/^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me)$/.test(x));
         if (q.max && cur.length >= q.max){ toast(`Top ${q.max} only. Tap one to remove it first.`); return; }
         if (!exclusive) cur.push(v);
       }
@@ -512,6 +521,7 @@ document.addEventListener("click", e => {
       A[qid] = v;
       b.closest(".opts").querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x===b));
       const ot = document.querySelector(`[data-other="${qid}"]`); if (ot){ ot.hidden = v !== (q.otherLabel||"Other"); if (!ot.hidden) ot.focus(); }
+      if (qid==="buy_how" || qid==="pack_size"){ S.forEach(sec=>sec.qs.forEach(x=>{ if (x.showIf && !x.showIf(A)) delete A[x.id]; })); save(); rerenderKeep(); return; }
       if (qid==="ambassador") rerenderKeep();
     }
     clearErr(qid); save(); return;
