@@ -834,5 +834,66 @@ render();
   addEventListener("load", function () { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] }); });
 })();
 </script>
-</body>
+<style id="rose-only-dec20">
+/* Dec 20 (2): only the site's pinks. Deep rose #a9466f text and logo everywhere; light pink #f8dee9 backgrounds;
+   pills and buttons light pink with a white ring, selected = white with deep rose text. The hero alone mirrors the site's
+   two satin shades: petal with a rose outline, rose with a white outline, swapping every 8 s. */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body{background:#f8dee9!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body *:not(#no-satin-hero):not(#no-satin-hero *){color:#a9466f!important;-webkit-text-fill-color:#a9466f!important;text-shadow:none!important;text-decoration-color:currentColor!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.pos,.neg,.win,.lose,.good,.bad,.y,.n,.rk-l,.rk-m,.rk-h,.gcell,.us,.hi,.ok,.warn,.hot,.best)>*:not(img){color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.tag,.pill,.chip,.bk,.lp-chip,.lp-pills span,.lp-sz button,.hs-chip,.btn,button,.seg button,.tabs a,.badge,.kicker,.eyebrow-pill){background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important;border:0!important;color:#a9466f!important;-webkit-text-fill-color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.tag,.pill,.chip,.lp-chip,.lp-pills span,.lp-sz button,.hs-chip,.btn,button,.seg button,.tabs a,.badge):is(.on,.sel,.active,[aria-pressed="true"],[aria-selected="true"],[aria-current]),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lp-pills span.on{background:#fff!important;color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(td,th,tr,.win,.lose,.pos,.neg,.gcell,.y,.n,.hi,.ok,.stat.ok,li.ok,.us,.rk-l,.rk-m,.rk-h){background-color:transparent!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body tr.us td,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .uegrid>div.hi,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .stat.hi{background:rgba(255,255,255,.6)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.card,.ue,.phase,.callout,.callout.warn,.callout.good,.offer,.offer.best,.qi,.stat,.tw,.story,.wc,.edu4,.edu4g>div,.uegrid>div,.lp-b,.lp-g,.lp-panel,.lp-pk div,.mapbox,.gloss>div,figure,.crimg figure,.stats>div,.kpi,.box,.note-card){background-color:rgba(255,255,255,.45)!important;background-image:none!important;border-color:rgba(255,255,255,.9)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lp-pk div.best{background:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(hr,.rule,td,th){border-color:rgba(169,70,111,.16)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body table{border-color:rgba(169,70,111,.16)!important}
+/* bars, dots and chart marks: deep rose and its lighter tints only */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.bar>i,.rng i,.dot,.meter i,.fill,.track i,.prog i){background-color:#a9466f!important;background-image:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .bar.f>i{background:repeating-linear-gradient(135deg,#a9466f 0 6px,#cf7d9e 6px 12px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .bar{background:transparent!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.track,.meter,.rngbg){background-color:rgba(255,255,255,.6)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg :is(rect,circle,path,line,polyline,polygon,text)[fill]:not([fill="none"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]){fill:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg :is(rect,circle,path,line,polyline,polygon)[stroke]:not([stroke="none"]):not([stroke="#fff"]):not([stroke="white"]){stroke:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg text{fill:#a9466f!important}
+/* bands and closing band: light pink, deep rose */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin){background:#f8dee9!important;color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin)::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin)::after,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lv-band{display:none!important;background:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband) :is(h1,h2,h3,p,em,.lede,.kick,.bk){color:#a9466f!important;-webkit-text-fill-color:#a9466f!important}
+/* top bar like the site: light pink, deep rose */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav.over,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body header.top{background:#f8dee9!important;border:0!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tabs a{background:transparent!important;box-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tabs a.on{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tgrp{color:#a9466f!important;opacity:.7}
+/* hero: the site's satin, two shades */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero{background:#f6d2e1 url(img/hero_bd_w_petal.webp?v=1) center/cover no-repeat!important;color:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero::after{display:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero>.lvsat{position:absolute;inset:0;z-index:-1;pointer-events:none}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero>.lvsat i{position:absolute;inset:0;background:url(img/hero_bd_w_rose.webp?v=1) center/cover no-repeat;opacity:0;transition:opacity 1.5s cubic-bezier(.45,.05,.55,.95)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero.sec-pl>.lvsat i{opacity:1}
+@media(max-width:760px){html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero{background-image:url(img/hero_bd_m_petal.webp?v=1)!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero>.lvsat i{background-image:url(img/hero_bd_m_rose.webp?v=1)}}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero :is(.hs-draw,.lw) path{fill:transparent!important;fill-opacity:0!important;stroke:#b9557f!important;stroke-width:1.4!important;transition:stroke 1.5s cubic-bezier(.45,.05,.55,.95)}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero.sec-pl :is(.hs-draw,.lw) path{stroke:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero :is(.hs-draw,.lw){opacity:.8!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero :is(h1,h1 em,.lede,.meta,p,.hs-name,h1 *){color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px rgba(150,50,95,.4),0 2px 22px rgba(150,50,95,.35)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero :is(.hk,.bk,.pill){color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:none!important;text-shadow:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero :is(.hk em,.bk em,.bk i){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero :is(.hs-under,.hs-chips){display:none!important}
+/* leftovers found by the audit: no red, no green/blue/yellow fills */
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.sec,.sec.alt,.sec.rose,.lp-sec,main,section){background-color:#f8dee9!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .palbar span[title^="Pink"]{background:#cf7d9e!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .palbar span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.q,.q.o,.q.t,.q.s,.q.w,.lvl,.wallp,.wallp.g,span.av,.gcell,li.lo,li.ok,li.mid){background:rgba(255,255,255,.45)!important;background-image:none!important;box-shadow:inset 0 0 0 1.5px #fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.fund .f,.trk .fill,.fill.w,.hbar .fill,.funds .f){background:#a9466f!important;background-image:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.never li,.never,.mw2,.mw2 li){border-color:rgba(169,70,111,.22)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .never.lbl{border-color:#a9466f!important}
+</style>
+<script>/* hero shade clock: 8 s each, like the site */(function(){var h=document.querySelector("#no-satin-hero");if(!h)return;function t(){if(h.dataset.hold)return;h.classList.toggle("sec-pl",Math.floor(Date.now()/8000)%2===1)}t();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(t,1000)})();</script><style id="survey-rose-leftovers">
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.dot{border-color:#fff!important;background:rgba(255,255,255,.18)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.dot.on,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .on span.dot,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body [aria-pressed=true] span.dot{background:#a9466f!important;border-color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.num{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .on span.num,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.num.on{background:#fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(div.mrow.msc,span.pl,li,p.note,div.plan.ex){background-color:rgba(255,255,255,.45)!important;background-image:none!important}
+</style></body>
 </html>
