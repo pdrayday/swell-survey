@@ -256,11 +256,24 @@ textarea{min-height:110px;resize:vertical}
 footer{padding:20px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="survey-site-look">
+/* Dec 20: like the live site: light pink header, deep rose logo and text */
+html body header.top{background:rgba(248,222,233,.96)!important}
+html body header.top :is(.tabs button,#count){color:#a9466f!important}
+html body header.top .tabs button.on{background:transparent!important;box-shadow:inset 0 0 0 1.5px #fff!important;color:#a9466f!important}
+html body .prog{background:rgba(169,70,111,.15)!important}html body .prog i{background:#cf7d9e!important}
+html body header.top .logo img{filter:none!important}
+html body .hero{background:linear-gradient(180deg,#fbe9f1 0%,#f6d0df 60%,#f1bfd3 100%)!important;color:#a9466f!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
+html body .hero::before,html body .hero::after{display:none!important}
+html body .hero :is(h1,h1 em,p,span,b,.kick,.facts span,.pill){color:#a9466f!important;-webkit-text-fill-color:#a9466f!important;text-shadow:none!important}
+html body .hero :is(.kick,.facts span,.badge){border-color:#fff!important;background:rgba(255,255,255,.35)!important}
+html body .hero .facts span::before{background:#a9466f!important}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="in">
-    <span class="logo"><img src="img/l_logo.png" alt="Lovely"></span>
+    <span class="logo"><img src="img/l_logo_rose.png" alt="Lovely"></span>
     <nav class="tabs" id="tabs" aria-label="Survey sections"></nav>
     <span class="count" id="count"></span>
   </div>
@@ -341,7 +354,6 @@ const S = [
     ["ing_protein","High protein (30g+)"],["ing_lowcal","Low calories"],["ing_lowsugar","Low sugar"],["ing_noartificial","No artificial sweeteners"],["ing_short","Short, simple ingredient list"],["ing_lactose","Lactose-free (no bloating)"],["ing_collagen","Collagen peptides","hair, skin, nails, joints"],["ing_iron","Iron + vitamin C","energy, fewer tired days"],["ing_probiotic","Probiotics","gut health"],["ing_creamy","Thick, creamy texture"],["ing_shelf","Doesn't need the fridge until opened"]]},
   {id:"avoid", t:"Any of these make you put a shake back on the shelf?", h:"Check all that apply.", type:"multi", req:1, o:["High calories (200+)","5g+ total sugar","Any added sugar","Less than 15g protein","Artificial sweeteners (sucralose, ace-K)","Carrageenan","Gums","Seed oils","Dairy or lactose","Long ingredient list","None of these"]},
   {id:"protein_amt", t:"How much protein would you want in one bottle?", h:"Check all that apply.", type:"multi", req:1, o:["15g (a small 8oz snack bottle)","30g (14oz)","45g (16oz)","Depends on the day"]},
-  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp?v=9","Creatine sticks"],["img/l_gummies.webp?v=230","Creatine + Collagen gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]}
  ]},
  {id:"look", tab:"Look test", kick:"Part 4 of 11", title:"Judge them by <em>the look</em>", sub:"Don't think about taste, price or ingredients. Just the packaging.", qs:[
   {id:"look_pick", t:"Based ONLY on how it looks, which one would you buy?", type:"imgpick", req:1, items:"look"},
@@ -362,7 +374,7 @@ const S = [
  ]},
  {id:"price", tab:"Pricing", kick:"Part 7 of 11", title:"What's it <em>worth</em> to you?", sub:"Here's how buying Lovely would work. A box is 12 or 24 bottles of one size (15g, 30g or 45g), and you mix any flavors inside it.", show:"price", qs:[
   {id:"buy_how", t:"How would you most likely buy Lovely?", type:"single", req:1, o:["Subscribe & save (delivered every 2 or 4 weeks)","A one-time 24-pack now and then","Only single bottles from a Lovely fridge","I wouldn't buy it"]},
-  {id:"pack_size", t:"If you subscribed, would you usually get a 12-pack or a 24-pack?", h:"Both ship every 2 or 4 weeks. Free shipping on 24-packs.", type:"single", req:1, o:["12-pack","24-pack","Depends on the month","I wouldn't subscribe"], showIf:a=>a.buy_how && a.buy_how!=="I wouldn't buy it"},
+  {id:"pack_size", t:"If you subscribed, would you usually get a 12-pack or a 24-pack?", h:"Both ship every 2 or 4 weeks. A 30g 12-pack is $57 + $9.99 shipping; a 24-pack is $98 with free shipping.", type:"single", req:1, o:["12-pack","24-pack","Depends on the month","I wouldn't subscribe"], showIf:a=>a.buy_how && a.buy_how!=="I wouldn't buy it"},
   {id:"why_12", t:"Why a 12-pack?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["24 is more than I'd drink","I'd drink a few a week, not daily","Lower cost per order","I want to try it before committing to more","Not enough fridge or pantry space","I'd rather switch flavors more often","24 feels like a big commitment"], showIf:a=>a.pack_size==="12-pack"},
   {id:"why_not_24", t:"What would get you to choose the 24-pack instead?", h:"Check all that apply.", type:"multi", req:1, o:["A bigger discount per bottle","Free shipping (24-packs already ship free)","Mixing flavors in one box","Splitting a box with a friend or partner","Trying it first and loving it","Two 12-packs shipped 2 weeks apart","Nothing, 12 is right for me"], showIf:a=>a.pack_size==="12-pack"},
   {id:"why_24", t:"Why a 24-pack?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Better price per bottle","Free shipping","I'd drink one most days","Fewer orders to think about","Sharing with a partner or roommate","Stocking up so I never run out","Mixing lots of flavors in one box"], showIf:a=>a.pack_size==="24-pack"},
@@ -474,7 +486,7 @@ function renderQ(q, n){
 
 function symbol(){ try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur().code}).formatToParts(0).find(p=>p.type==="currency").value; } catch(e){ return "$"; } }
 function showcase(kind){
-  if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$98 a box of 30g</strong> (about $4.08 a shake). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box of 30g).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">Lovely Mini 15g: $78 a 24-pack subscribed ($3.25 a shake), $3.99 one time. Lovely 45g (the deep pink 16oz bottle): $119.76 a 24-pack subscribed ($4.99 a shake), $7 one time. 12-packs cost half a 24-pack plus $7.99 shipping.</p>`;
+  if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$98 a box of 30g</strong> (about $4.08 a shake). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box of 30g).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">12-packs: $57 subscribed for 30g ($4.75 a shake), $66 for 45g, $48 for the Mini, plus $9.99 shipping. Lovely Mini 15g: $78 a 24-pack subscribed ($3.25 a shake), $4.49 one time. Lovely 45g (the deep pink 16oz bottle): $119.76 a 24-pack subscribed ($4.99 a shake), $7 one time.</p>`;
   if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=230" alt="Lovely Mini 15g, Lovely 30g and Lovely 45g bottles side by side"></figure><figure class="stage"><img src="img/l_lineup.webp?v=230" alt="Lovely lineup: all five flavors, with the 45g in the middle"></figure></div>
   <div class="show"><div class="photo"><img src="img/l_reformer.webp?v=230" alt="Lovely after a hot Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp?v=230" alt="Lovely after a mat class" loading="lazy"></div></div>`;
   if (kind==="gummies") return `<div class="show"><figure class="stage fill"><img src="img/l_gummyline.webp?v=230" alt="The six Lovely gummy tins: Creatine + Collagen (pink), Super Greens (green), Energy (gold), Protein (red satin), Health + Hydration (blue) and Nootropic Mushroom (white)"></figure></div>`;
