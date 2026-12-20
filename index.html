@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lovely Taste Panel</title>
-<meta name="description" content="A 5-minute survey to help shape Lovely before launch.">
+<meta name="description" content="A 6-minute survey to help shape Lovely before launch.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lovely Taste Panel">
-<meta property="og:description" content="A 5-minute survey to help shape Lovely before launch.">
+<meta property="og:description" content="A 6-minute survey to help shape Lovely before launch.">
 <meta property="og:url" content="https://pdrayday.github.io/swell-survey/">
 <meta property="og:image" content="https://pdrayday.github.io/swell-survey/img/og-lovely-5.jpg">
 <meta property="og:image:width" content="1200">
@@ -277,7 +277,7 @@ const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Mat
 
 /* ---------- the six shakes for the head-to-head questions ---------- */
 const SHAKES = {
-  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=15"], size:"14oz", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
+  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=230"], size:"14oz (also 8oz Mini and 16oz 45g)", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
   alani:   {name:"Alani Nu Protein Shake",      imgs:["img/c_alani.webp"],    size:"12oz", cal:"160", pro:"30g", sug:"3g total / 2g added", swt:"Sucralose, ace-K", extra:"None"},
   vital:   {name:"Vital Proteins Collagen & Protein", imgs:["img/c_vital.webp"], size:"11oz", cal:"Not listed", pro:"30g (10g collagen)", sug:"0g added", swt:"No artificial sweeteners", extra:"10g collagen"},
   boost:   {name:"Boost Women",                 imgs:["img/c_boost.webp"],    size:"8oz",  cal:"180", pro:"15g", sug:"Not listed", swt:"Sucralose (plus carrageenan)", extra:"Iron"},
@@ -312,7 +312,7 @@ function L(str){
 const WHYNOT = ["Looks cheap","Looks medical","Looks childish","Too masculine","Boring","Looks unhealthy","Looks artificial","Not my style","Don't trust the brand","Too bright or loud"];
 /* ---------- survey definition ---------- */
 const S = [
- {id:"you", tab:"About you", kick:"Part 1 of 10", title:"First, a little <em>about you</em>", sub:"So we know who's saying what. Nothing here identifies you.", qs:[
+ {id:"you", tab:"About you", kick:"Part 1 of 11", title:"First, a little <em>about you</em>", sub:"So we know who's saying what. Nothing here identifies you.", qs:[
   {id:"gender", t:"I am a…", type:"single", req:1, o:["Woman","Man","Non-binary","Prefer not to say"]},
   {id:"age", t:"How old are you?", type:"single", req:1, o:["Under 18","18–20","21–24","25–29","30–34","35+"]},
   {id:"life", t:"What describes you right now?", h:"Check all that apply.", type:"multi", req:1, o:["College student","High school student","Working full-time","Working part-time","Stay-at-home parent"], other:1},
@@ -323,7 +323,7 @@ const S = [
   {id:"workout_type", t:"What kind of workouts do you do?", h:"Check all that apply.", type:"multi", o:["Weightlifting","Pilates or reformer","Running","CrossFit","Hyrox","Yoga","Group classes (HIIT, Orangetheory, F45)","Cycling or spin","Team sports","Walking or hiking","None"]},
   {id:"goal", t:"What are your health goals right now?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Lose weight or stay lean","Build muscle","Tone up","Maintain and feel good","More energy","Not focused on it"]}
  ]},
- {id:"habits", tab:"Your shakes", kick:"Part 2 of 10", title:"Your protein <em>habits</em>", sub:"Powder or ready-to-drink bottles both count.", qs:[
+ {id:"habits", tab:"Your shakes", kick:"Part 2 of 11", title:"Your protein <em>habits</em>", sub:"Powder or ready-to-drink bottles both count.", qs:[
   {id:"freq", t:"How often do you drink protein shakes?", type:"single", req:1, o:["Never","A few times a year","1–3 times a month","1–2 times a week","3–5 times a week","Every day"]},
   {id:"desire", t:"How badly do you wish there was a more convenient way to get healthier, better-tasting protein shakes?", type:"scale", n:5, req:1, lo:"Not at all", hi:"Desperately"},
   {id:"brands", t:"Which ones have you bought in the last 6 months?", h:"Check all that apply.", type:"multi", o:["fairlife Core Power","fairlife Nutrition Plan","Premier Protein","Alani Nu","David","Vital Proteins","Muscle Milk","OWYN","Orgain","Slate","Store brand (Kirkland, Great Value…)","Protein powder I mix myself","None"], other:1},
@@ -332,32 +332,34 @@ const S = [
   {id:"like", t:"What do you LIKE about protein shakes?", h:"Pick your top 5.", type:"multi", max:5, req:1, o:["Easy and convenient","Keeps me full","Helps me hit my protein","Low calorie","Tastes like a treat","Helps recovery","Cheaper than a meal","Nothing really"], other:1},
   {id:"dislike", t:"What do you DISLIKE about protein shakes?", h:"Pick your top 5.", type:"multi", max:5, req:1, o:["Chalky or gritty","Artificial aftertaste","Not sweet enough","Thin or watery","Bloating or upset stomach","Too many ingredients I can't pronounce","Too expensive","Boring or ugly packaging","Never cold when I want one","Doesn't keep me full","Too many calories"], other:1},
   {id:"taste_wish", t:"How do you wish protein shakes tasted?", h:"Tap any that fit, then add your own words.", type:"textarea", req:1, chips:["Like a real milkshake","Thicker and creamier","Sweeter","More filling","Like an iced latte","Like melted ice cream","Light and refreshing","No aftertaste at all"], ph:"Describe your perfect shake…"},
-  {id:"flavor_first", t:"Lovely comes in 5 flavors. Which would you buy?", h:"Check all that apply.", type:"multi", req:1, o:["Chocolate","Vanilla","Cookie Butter","Matcha","Peanut Butter"]}
+  {id:"flavor_first", t:"Lovely comes in 5 flavors. Which would you buy?", h:"Check all that apply.", type:"multi", req:1, o:["Chocolate","Vanilla","Matcha","Cookie Butter","Peanut Butter"]},
+  {id:"flavor_top3", t:"Which 3 flavors are you MOST excited to try?", h:"Pick your top 3, in any order.", type:"multi", max:3, req:1, o:["Chocolate","Vanilla","Matcha","Cookie Butter","Peanut Butter"]}
  ]},
- {id:"ingredients", tab:"Ingredients", kick:"Part 3 of 10", title:"What's <em>inside</em> matters?", sub:"Tell us what you actually look for on the label, and what you don't care about at all.", qs:[
+ {id:"ingredients", tab:"Ingredients", kick:"Part 3 of 11", title:"What's <em>inside</em> matters?", sub:"Tell us what you actually look for on the label, and what you don't care about at all.", qs:[
   {id:"ing", t:"How much do you care about each of these?", h:"1 = don't care at all, 5 = must have.", type:"matrix", n:5, lo:"Don't care", hi:"Must have", req:1, rows:[
     ["ing_protein","High protein (30g+)"],["ing_lowcal","Low calories"],["ing_lowsugar","Low sugar"],["ing_noartificial","No artificial sweeteners"],["ing_short","Short, simple ingredient list"],["ing_lactose","Lactose-free (no bloating)"],["ing_collagen","Collagen peptides","hair, skin, nails, joints"],["ing_iron","Iron + vitamin C","energy, fewer tired days"],["ing_probiotic","Probiotics","gut health"],["ing_creamy","Thick, creamy texture"],["ing_shelf","Doesn't need the fridge until opened"]]},
   {id:"avoid", t:"Any of these make you put a shake back on the shelf?", h:"Check all that apply.", type:"multi", req:1, o:["High calories (200+)","5g+ total sugar","Any added sugar","Less than 15g protein","Artificial sweeteners (sucralose, ace-K)","Carrageenan","Gums","Seed oils","Dairy or lactose","Long ingredient list","None of these"]},
-  {id:"protein_amt", t:"How much protein would you want in one bottle?", h:"Check all that apply.", type:"multi", req:1, o:["15–20g","25–30g","40g","50g","Depends on the day"]},
-  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp?v=9","Creatine + Electrolytes sticks"],["img/l_gummies.webp?v=12","Creatine gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]}
+  {id:"protein_amt", t:"How much protein would you want in one bottle?", h:"Check all that apply.", type:"multi", req:1, o:["15g (a small 8oz snack bottle)","30g (14oz)","45g (16oz)","Depends on the day"]},
+  {id:"creatine_form", t:"Lovely is also making creatine. How would you rather take it?", h:"Sticks mix into a shake or water. Gummies you just chew.", type:"single", req:1, pics:[["img/l_sticks.webp?v=9","Creatine sticks"],["img/l_gummies.webp?v=230","Creatine + Collagen gummies"]], o:["Stick packets","Gummies","Both","Neither / I don't take creatine"]}
  ]},
- {id:"look", tab:"Look test", kick:"Part 4 of 10", title:"Judge them by <em>the look</em>", sub:"Don't think about taste, price or ingredients. Just the packaging.", qs:[
+ {id:"look", tab:"Look test", kick:"Part 4 of 11", title:"Judge them by <em>the look</em>", sub:"Don't think about taste, price or ingredients. Just the packaging.", qs:[
   {id:"look_pick", t:"Based ONLY on how it looks, which one would you buy?", type:"imgpick", req:1, items:"look"},
   {id:"look_whynot", t:"Why wouldn't you buy the others?", h:"Based only on the look. Check all that apply for each one.", type:"whynot", req:1, showIf:a=>!!a.look_pick}
  ]},
- {id:"label", tab:"Label test", kick:"Part 5 of 10", title:"Now judge them by <em>the label</em>", sub:"Brand names are hidden. Look only at what's in each bottle.", qs:[
+ {id:"label", tab:"Label test", kick:"Part 5 of 11", title:"Now judge them by <em>the label</em>", sub:"Brand names are hidden. Look only at what's in each bottle.", qs:[
   {id:"spec_pick", t:"Based ONLY on what's inside, which one would you buy?", type:"specpick", req:1},
   {id:"spec_why", t:"What made you pick that one?", type:"text", req:1, ph:"One sentence is perfect"}
  ]},
- {id:"brand", tab:"Brand", kick:"Part 6 of 10", title:"Meet <em>Lovely</em>", sub:"A premium protein shake made with women in mind that tastes like a milkshake. Lovely comes in the pink 14oz bottle; Lovely 50g comes in the bigger red 16oz bottle. Both have collagen peptides, iron + vitamin C, and zero lactose.", show:"brand", qs:[
+ {id:"brand", tab:"Brand", kick:"Part 6 of 11", title:"Meet <em>Lovely</em>", sub:"A premium protein shake made with women in mind that tastes like a milkshake. Three bottles: the Lovely Mini (15g protein, 8oz, bright pink), Lovely 30g (14oz, light blush) and Lovely 45g (16oz, deep pink). All have collagen peptides, iron + vitamin C, and zero lactose.", show:"brand", qs:[
   {id:"words", t:"Which words best describe how Lovely looks?", h:"Pick your top 5.", type:"multi", max:5, req:1, o:["Premium","Clean","Aesthetic","Feminine","Cute","Girly","Healthy","Fun","Trustworthy","Expensive-looking","Gym-ready","Luxury","Cheap","Boring","Childish","Medical","Too pink"]},
   {id:"r_appetite", t:"How tasty does it look?", type:"scale", n:5, req:1, lo:"Not at all", hi:"I want one now"},
   {id:"r_forme", t:"How much does Lovely feel made for someone like you?", type:"scale", n:5, req:1, lo:"Not for me", hi:"Made for me"},
-  {id:"colors", t:"How likely would you buy each of these, just based on the color?", h:"1 = hard no, 5 = very likely.", type:"matrix", n:5, lo:"Hard no", hi:"Very likely", req:1, rows:[["color_pink","Pink bottle (30g)"],["color_red","Red bottle (50g)"],["color_together","Pink and red together as a brand"]]},
+  {id:"colors", t:"How likely would you buy each of these, just based on the color?", h:"1 = hard no, 5 = very likely.", type:"matrix", n:5, lo:"Hard no", hi:"Very likely", req:1, rows:[["color_mini","Bright pink Mini (15g)"],["color_pink","Light blush bottle (30g)"],["color_red","Deep pink bottle (45g)"],["color_together","The three pinks together as a brand"]]},
+  {id:"bottle_first", t:"Which bottle would you reach for first?", type:"single", req:1, o:["Lovely Mini · 15g · 8oz","Lovely · 30g · 14oz","Lovely 45g · 16oz","Depends on the day"]},
   {id:"name_fit", t:"How much do you like the name \"Lovely\"?", type:"scale", n:5, req:1, lo:"Dislike", hi:"Love it"},
   {id:"change", t:"If you could change ONE thing about the look, what would it be?", type:"text", ph:"Color, bottle shape, logo, font…"}
  ]},
- {id:"price", tab:"Pricing", kick:"Part 7 of 10", title:"What's it <em>worth</em> to you?", sub:"Here's how buying Lovely would work. Every box is a 24-pack, and you can mix flavors and sizes.", show:"price", qs:[
+ {id:"price", tab:"Pricing", kick:"Part 7 of 11", title:"What's it <em>worth</em> to you?", sub:"Here's how buying Lovely would work. A box is 12 or 24 bottles of one size (15g, 30g or 45g), and you mix any flavors inside it.", show:"price", qs:[
   {id:"buy_how", t:"How would you most likely buy Lovely?", type:"single", req:1, o:["Subscribe & save (delivered every 2 or 4 weeks)","A one-time 24-pack now and then","Only single bottles from a Lovely fridge","I wouldn't buy it"]},
   {id:"pack_size", t:"If you subscribed, would you usually get a 12-pack or a 24-pack?", h:"Both ship every 2 or 4 weeks. Free shipping on 24-packs.", type:"single", req:1, o:["12-pack","24-pack","Depends on the month","I wouldn't subscribe"], showIf:a=>a.buy_how && a.buy_how!=="I wouldn't buy it"},
   {id:"why_12", t:"Why a 12-pack?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["24 is more than I'd drink","I'd drink a few a week, not daily","Lower cost per order","I want to try it before committing to more","Not enough fridge or pantry space","I'd rather switch flavors more often","24 feels like a big commitment"], showIf:a=>a.pack_size==="12-pack"},
@@ -369,15 +371,29 @@ const S = [
   {id:"what_sub", t:"What would make you subscribe?", h:"Check all that apply.", type:"multi", req:1, o:["A free sample first","A discount on my first box","A lower price per bottle","Skip, pause or cancel anytime in one tap","Mixing flavors in one box","Free shipping on any size","Rewards points toward free shakes","Nothing would"], showIf:a=>a.pack_size==="I wouldn't subscribe"},
   {id:"cancel_risk", t:"What would make you cancel a subscription?", h:"Check all that apply.", type:"multi", req:1, o:["Getting bored of the flavors","Bottles piling up","The price going up","Hard to skip a delivery","The taste changing","Finding something cheaper","Nothing really"], showIf:a=>["12-pack","24-pack","Depends on the month"].includes(a.pack_size)},
   {id:"intent_sub", t:"At $98 for a 24-pack (about $4.08 a shake), how likely are you to subscribe?", type:"scale", n:5, req:1, lo:"Hard no", hi:"Very likely"},
-  {id:"price_box24", t:"What's the most you'd pay for a 24-pack of Lovely?", h:"That's 24 bottles, about 2 to 4 weeks of shakes.", type:"single", req:1, o:["Under $80","$80–94","$95–109","$110–124","$125+"]}
+  {id:"price_box24", t:"What's the most you'd pay for a 24-pack of Lovely 30g?", h:"That's 24 bottles, about 2 to 4 weeks of shakes.", type:"single", req:1, o:["Under $80","$80–94","$95–109","$110–124","$125+"]},
+  {id:"sub_size", t:"If you subscribed, which bottle would your box be?", type:"single", req:1, o:["Lovely Mini 15g ($78 a 24-pack)","Lovely 30g ($98 a 24-pack)","Lovely 45g ($119.76 a 24-pack)","I'd switch between them","I wouldn't subscribe"]},
+  {id:"price_mini", t:"What's the most you'd pay per bottle for the Lovely Mini (15g, 8oz) on subscription?", type:"single", req:1, o:["Under $2.50","$2.50–2.99","$3.00–3.49","$3.50–3.99","$4+","I wouldn't buy the Mini"]},
+  {id:"price_45", t:"And per bottle for Lovely 45g (16oz) on subscription?", type:"single", req:1, o:["Under $4","$4.00–4.49","$4.50–4.99","$5.00–5.49","$5.50+","I wouldn't buy the 45g"]}
  ]},
- {id:"fridges", tab:"Lovely Pass", kick:"Part 8 of 10", title:"Lovely <em>fridges</em> + Lovely Pass", sub:"Lovely Pass is one membership that works for your box at home and the Lovely fridge after class.", show:"fridge", qs:[
+ {id:"gummies", tab:"Gummies", kick:"Part 8 of 11", title:"Six <em>gummies</em>, all heart-shaped", sub:"Lovely also makes gummies: 60 to a tin, or a 30-pack bag of 10-gummy pouches. Each comes in Watermelon, Blue Raspberry and Sour Apple.", show:"gummies", qs:[
+  {id:"gum_interest", t:"On a scale of 0 to 5, how interested would you be in buying each one?", h:"0 = I don't care about it at all. 5 = I need this product yesterday.", type:"matrix", n:6, start:0, lo:"Don't care at all", hi:"Need it yesterday", req:1, rows:[
+    ["gi_creatine","Creatine + Collagen","3g creatine and collagen peptides in every heart. One a day."],["gi_greens","Super Greens","Spirulina, kale, spinach, broccoli, mushrooms, fiber, iron + vitamin C."],["gi_energy","Energy","5mg caffeine a gummy with L-theanine, L-carnitine and citicoline. Take one or a few."],["gi_protein","Protein","2g whey protein a gummy."],["gi_hydration","Health + Hydration","Electrolytes, magnesium, zinc and vitamin C."],["gi_nootropic","Nootropic Mushroom","Lion's mane, cordyceps, reishi, maitake and chaga for focus."]]},
+  {id:"gum_buy", t:"Which of these would you actually buy in the first month?", h:"Check all that apply.", type:"multi", req:1, o:["Creatine + Collagen","Super Greens","Energy","Protein","Health + Hydration","Nootropic Mushroom","None of these"]},
+  {id:"gum_flavors", t:"Which gummy flavors are you most excited to try?", h:"Check all that apply.", type:"multi", req:1, o:["Watermelon","Blue Raspberry","Sour Apple"], other:1, otherLabel:"A different flavor"},
+  {id:"gum_how", t:"How would you most likely buy gummies?", type:"single", req:1, o:["Added to my shake box, on subscription","A tin on its own, when I run out","A 30-pack bag on subscription","I wouldn't buy them"]},
+  {id:"gum_price_tin", t:"What's the most you'd pay for a 60-gummy tin of Super Greens, Energy, Protein, Hydration or Nootropic?", h:"About a month's supply.", type:"single", req:1, o:["Under $15","$15–19","$20–24","$25–29","$30–34","$35+"]},
+  {id:"gum_price_cr", t:"And for a 60-gummy tin of Creatine + Collagen?", h:"3g of creatine a gummy, so one tin is two months.", type:"single", req:1, o:["Under $25","$25–34","$35–44","$45–54","$55–64","$65+"]},
+  {id:"gum_sub", t:"If a gummy subscription saved 25% and shipped free, what's the most you'd pay per month for a 30-pack bag (300 gummies)?", type:"single", req:1, o:["Under $40","$40–49","$50–59","$60–69","$70–89","$90+","I wouldn't subscribe to gummies"]},
+  {id:"gum_why", t:"What would make you pick Lovely gummies over the ones you can already buy?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Heart shape and the look","Lower sugar","Fewer gummies per dose","Arrives in my shake box","A lab test on every batch","Flavors I actually like","The price","Nothing, I'd stick with what I buy now"]}
+ ]},
+ {id:"fridges", tab:"Lovely Pass", kick:"Part 9 of 11", title:"Lovely <em>fridges</em> + Lovely Pass", sub:"Lovely Pass is one membership that works for your box at home and the Lovely fridge after class.", show:"fridge", qs:[
   {id:"pass_likely", t:"At $19 a month, how likely are you to get Lovely Pass?", type:"scale", n:5, req:1, lo:"Hard no", hi:"Very likely"},
   {id:"per_week", t:"If a Lovely fridge was right where you already go, how many shakes would you grab a week?", type:"single", req:1, o:["0","1","2–3","4–5","6+"]},
   {id:"locations", t:"Where should Lovely fridges go?", h:"Pick your top 5.", type:"multi", max:5, req:1, o:["Pilates or barre studio","Gym","Yoga studio","College campus or library","Dorm","Office or coworking space","Apartment complex","Coffee shop","Grocery store","Gas station","Airport","Hospital (staff)","Sports facility","Hotel"]},
   {id:"loc_specific", t:"Name a specific place near you where you'd want a Lovely fridge.", h:"Optional.", type:"text", ph:"e.g. The BYU Wilk, Club Pilates Lehi"}
  ]},
- {id:"share", tab:"Share", kick:"Part 9 of 10", title:"Would you <em>show it off</em>?", sub:"Say Lovely tasted amazing and made you feel good.", qs:[
+ {id:"share", tab:"Share", kick:"Part 10 of 11", title:"Would you <em>show it off</em>?", sub:"Say Lovely tasted amazing and made you feel good.", qs:[
   {id:"post", t:"Would you post about Lovely?", type:"single", req:1, o:["Definitely","Probably","Maybe","Probably not","No, I don't post brands"]},
   {id:"post_where", t:"Where would you post it?", h:"Check all that apply.", type:"multi", o:["Instagram story","Instagram post","TikTok","Snapchat","Pinterest","BeReal","Group chat","Nowhere"]},
   {id:"nps", t:"How likely are you to recommend Lovely to a friend?", type:"scale", n:5, req:1, lo:"Not at all", hi:"Extremely"},
@@ -385,7 +401,7 @@ const S = [
   {id:"ambassador", t:"How likely are you to want to be a Lovely ambassador and earn free shakes or commission?", type:"scale", n:5, req:1, lo:"Hard no", hi:"Very likely"},
   {id:"handle", t:"Your Instagram or TikTok handle (optional)", h:"So we can reach out about ambassador perks.", type:"text", ph:"@yourhandle", showIf:a=>a.ambassador>=4}
  ]},
- {id:"final", tab:"Last word", kick:"Part 10 of 10", title:"Your <em>last word</em>", sub:"This is the most useful part for us. Be as honest as you like.", qs:[
+ {id:"final", tab:"Last word", kick:"Part 11 of 11", title:"Your <em>last word</em>", sub:"This is the most useful part for us. Be as honest as you like.", qs:[
   {id:"thoughts", t:"Any other thoughts on Lovely?", h:"Love it, hate it, what would make you buy it on day one?", type:"textarea", req:1, ph:"Type anything…"},
   {id:"email", t:"Want early access and a free sample at launch? Leave your email.", h:"Optional. We'll only use it for Lovely launch news.", type:"email", ph:"you@email.com"}
  ]}
@@ -407,7 +423,7 @@ function header(){
   const on = tabs.children[step]; if (on) on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
   const pct = step < 0 ? 0 : submitted ? 100 : Math.round((step)/(S.length)*100);
   $("#bar").style.width = pct + "%";
-  $("#count").textContent = step < 0 ? "About 5 minutes" : submitted ? "Done" : `${step+1} of ${S.length}`;
+  $("#count").textContent = step < 0 ? "About 6 minutes" : submitted ? "Done" : `${step+1} of ${S.length}`;
 }
 
 /* ---------- renderers ---------- */
@@ -435,7 +451,7 @@ function renderQ(q, n){
     for (let i=st;i<st+q.n;i++) bs += `<button type="button" aria-pressed="${A[q.id]===i}" data-scale="${q.id}" data-v="${i}">${i}</button>`;
     b = `<div class="scale n${q.n}" style="--n:${q.n}">${bs}</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`;
   } else if (T==="matrix" && q.n){
-    b = `<div class="mx">${q.rows.map(r=>{let bs="";for(let v=1;v<=q.n;v++) bs+=`<button type="button" aria-pressed="${A[r[0]]===v}" data-mx="${r[0]}" data-v="${v}">${v}</button>`;return `<div class="mrow msc" data-row="${r[0]}"><div><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="scale" style="--n:${q.n}">${bs}</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div></div>`;}).join("")}</div>`;
+    b = `<div class="mx">${q.rows.map(r=>{let bs="";const st=q.start??1;for(let v=st;v<st+q.n;v++) bs+=`<button type="button" aria-pressed="${A[r[0]]===v}" data-mx="${r[0]}" data-v="${v}">${v}</button>`;return `<div class="mrow msc" data-row="${r[0]}"><div><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="scale" style="--n:${q.n}">${bs}</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div></div>`;}).join("")}</div>`;
 } else if (T==="matrix"){
     b = `<div class="mx">${q.rows.map(r=>`<div class="mrow" data-row="${r[0]}"><div><b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:""}</div><div class="seg">${q.cols.map(c=>`<button type="button" aria-pressed="${A[r[0]]===c}" data-mx="${r[0]}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>`).join("")}</div>`;
   } else if (T==="text"||T==="email"){
@@ -457,12 +473,13 @@ function renderQ(q, n){
 
 function symbol(){ try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur().code}).formatToParts(0).find(p=>p.type==="currency").value; } catch(e){ return "$"; } }
 function showcase(kind){
-  if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$98 a box</strong> (about $4.08 a shake). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">Lovely 50g (the bigger red bottle) is $4.99 a shake with a subscription and $7 for a one-time order or single bottle.</p>`;
-  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=15" alt="Lovely 30g pink 14oz bottle next to the Lovely 50g red 16oz bottle"></figure><figure class="stage"><img src="img/l_lineup.webp?v=15" alt="Lovely lineup: four pink 30g bottles and the red 50g bottle"></figure></div>
-  <div class="show"><div class="photo"><img src="img/l_reformer.webp" alt="Lovely at a reformer Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp" alt="Lovely after a mat class" loading="lazy"></div></div>`;
-  if (kind==="fridge") return `<div class="concept"><div class="photo"><img src="img/l_fridge.webp" alt="A Lovely fridge after a Pilates class: tap your pass, grab a cold shake"></div><div class="phones"><img src="img/l_pass.webp" alt="Lovely Pass with QR code"><img src="img/l_map.webp" alt="Map of nearby Lovely fridges"></div></div>
+  if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$98 a box of 30g</strong> (about $4.08 a shake). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box of 30g).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">Lovely Mini 15g: $78 a 24-pack subscribed ($3.25 a shake), $3.99 one time. Lovely 45g (the deep pink 16oz bottle): $119.76 a 24-pack subscribed ($4.99 a shake), $7 one time. 12-packs cost half a 24-pack plus $7.99 shipping.</p>`;
+  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=230" alt="Lovely Mini 15g, Lovely 30g and Lovely 45g bottles side by side"></figure><figure class="stage"><img src="img/l_lineup.webp?v=230" alt="Lovely lineup: all five flavors, with the 45g in the middle"></figure></div>
+  <div class="show"><div class="photo"><img src="img/l_reformer.webp?v=230" alt="Lovely after a hot Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp?v=230" alt="Lovely after a mat class" loading="lazy"></div></div>`;
+  if (kind==="gummies") return `<div class="show"><figure class="stage fill"><img src="img/l_gummyline.webp?v=230" alt="The six Lovely gummy tins: Creatine + Collagen (pink), Super Greens (green), Energy (gold), Protein (red satin), Health + Hydration (blue) and Nootropic Mushroom (white)"></figure></div>`;
+  if (kind==="fridge") return `<div class="concept"><div class="photo"><img src="img/l_fridge.webp?v=230" alt="A Lovely fridge after a Pilates class: tap your pass, grab a cold shake"></div><div class="phones"><img src="img/l_pass.webp?v=230" alt="Lovely Pass with QR code"><img src="img/l_map.webp?v=230" alt="Map of nearby Lovely fridges"></div></div>
   <ol class="how"><li><b>Join in the Lovely app</b>Pick a plan, card on file.</li><li><b>Find a fridge</b>At studios, gyms, campuses and more, on a map.</li><li><b>Tap your Lovely Pass</b>The door unlocks and you grab a cold shake. Auto checkout in seconds.</li><li><b>Or get boxes delivered</b>A 24-pack of your flavors every 2 or 4 weeks, on the same pass.</li></ol>
-  <div class="plans one"><div class="plan"><span>How Lovely Pass works</span><b>$19 a month</b><p>5 fridge shakes included every month. Extra fridge shakes are $4.25 instead of $5 ($4.99 instead of $7 for 50g). Every $1 earns 1 point, and 50 points is a free shake. Box subscribers earn double points.</p></div><div class="plan ex"><span>Example</span><b>8 fridge shakes a month</b><p>Without the pass: 8 × $5 = $40. With Lovely Pass: $19 + 3 extras × $4.25 = $31.75, and you're earning points.</p></div></div>`;
+  <div class="plans one"><div class="plan"><span>How Lovely Pass works</span><b>$19 a month</b><p>5 fridge shakes included every month. Extra fridge shakes are $4.25 instead of $5 ($4.99 instead of $7 for the 45g). Every $1 earns 1 point, and 50 points is a free shake. Box subscribers earn double points.</p></div><div class="plan ex"><span>Example</span><b>8 fridge shakes a month</b><p>Without the pass: 8 × $5 = $40. With Lovely Pass: $19 + 3 extras × $4.25 = $31.75, and you're earning points.</p></div></div>`;
   return "";
 }
 
@@ -473,7 +490,7 @@ function render(){
     app.innerHTML = `<section class="screen hero">
       <div><p class="kick">Lovely taste panel</p><h1>Help us build the shake <em>you'd actually want.</em></h1></div>
       <p class="lead">Lovely is the protein shake you actually want to drink: premium, and it tastes like a milkshake. Before we launch, we want your honest take on the look, the taste you're after, the price, and where you'd want to grab one.</p>
-      <div class="facts"><span>About 5 minutes</span><span>10 quick parts</span><span>Anonymous</span><span>Free sample for early access</span></div>
+      <div class="facts"><span>About 6 minutes</span><span>11 quick parts</span><span>Anonymous</span><span>Free sample for early access</span></div>
       <div class="stage"><img src="img/l_lineup.webp?v=15" alt="Lovely bottles: pink 30g and red 50g"></div>
       <div><button class="btn big" id="start" type="button">${Object.keys(A).length?"Pick up where you left off":"Start the survey"} →</button></div>
     </section>`;
@@ -502,10 +519,10 @@ document.addEventListener("click", e => {
     const q = findQ(qid); const v = d.v;
     if (q.type==="multi"){
       let cur = Array.isArray(A[qid]) ? A[qid].slice() : [];
-      const exclusive = /^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me)$/.test(v);
+      const exclusive = /^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me|Nothing, I'd stick with what I buy now)$/.test(v);
       if (cur.includes(v)) cur = cur.filter(x=>x!==v);
       else {
-        if (exclusive) cur = [v]; else cur = cur.filter(x=>!/^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me)$/.test(x));
+        if (exclusive) cur = [v]; else cur = cur.filter(x=>!/^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me|Nothing, I'd stick with what I buy now)$/.test(x));
         if (q.max && cur.length >= q.max){ toast(`Top ${q.max} only. Tap one to remove it first.`); return; }
         if (!exclusive) cur.push(v);
       }
@@ -544,7 +561,7 @@ function missing(q){
   if (!q.req || (q.showIf && !q.showIf(A))) return null;
   const v = A[q.id];
   if (q.type==="multi") return Array.isArray(v)&&v.length ? null : "Pick at least one.";
-  if (q.type==="matrix") return q.rows.every(r=>A[r[0]]) ? null : "Answer every row.";
+  if (q.type==="matrix") return q.rows.every(r=>A[r[0]]!==undefined&&A[r[0]]!=="") ? null : "Answer every row.";
   if (q.type==="whynot") return LOOK_ORDER.filter(k=>k!==A.look_pick).every(k=>(A["whynot_"+k]||[]).length) ? null : "Pick at least one reason for each.";
   if (q.type==="money"){ const vals = q.f.map(f=>A[f[0]]); return vals.every(x=>x!==""&&x!=null&&!isNaN(x)) ? null : "Fill in all four prices."; }
   if (q.type==="text"||q.type==="textarea") return v && String(v).trim() ? null : "Add a quick answer.";
@@ -554,7 +571,7 @@ function next(){
   const s = S[step]; let first = null;
   for (const q of s.qs){
     const m = missing(q); const el = document.getElementById("q-"+q.id); if (!el) continue;
-    if (m){ el.classList.add("err"); const em = el.querySelector(".em"); em.textContent = m; em.hidden = false; if (q.type==="matrix") q.rows.forEach(r=>{ if(!A[r[0]]) el.querySelector(`[data-row="${r[0]}"]`).classList.add("miss"); });
+    if (m){ el.classList.add("err"); const em = el.querySelector(".em"); em.textContent = m; em.hidden = false; if (q.type==="matrix") q.rows.forEach(r=>{ if(A[r[0]]===undefined||A[r[0]]==="") el.querySelector(`[data-row="${r[0]}"]`).classList.add("miss"); });
       if (q.type==="whynot") el.querySelectorAll(".wnrow").forEach(r=>{ if(!(A["whynot_"+r.dataset.wn]||[]).length) r.classList.add("miss"); }); first = first || el; }
   }
   if (first){ first.scrollIntoView({behavior:"smooth",block:"center"}); toast("A few answers are missing."); return; }
@@ -567,7 +584,7 @@ function go(i){ step = Math.max(-1, Math.min(S.length-1, i)); maxStep = Math.max
 function flatten(){
   const row = {submitted_at:new Date().toISOString(), seconds:Math.round((Date.now()-t0)/1000), look_order:LOOK_ORDER.join(" "), label_order:SPEC_ORDER.map((k,i)=>LETTERS[i]+"="+k).join(" ")};
   for (const s of S) for (const q of s.qs){
-    if (q.type==="matrix") q.rows.forEach(r=>row[r[0]] = A[r[0]]||"");
+    if (q.type==="matrix") q.rows.forEach(r=>row[r[0]] = A[r[0]]??"");
     else if (q.type==="money") q.f.forEach(f=>row[f[0]] = A[f[0]]??"");
     else if (q.type==="imgpick"||q.type==="specpick") row[q.id] = A[q.id] ? SHAKES[A[q.id]].name : "";
     else if (q.type==="whynot") Object.keys(SHAKES).forEach(k=>{ row["whynot_"+(k==="swell"?"lovely":k)] = (A.look_pick===k) ? "(picked to buy)" : (A["whynot_"+k]||[]).join("; "); });
@@ -643,7 +660,7 @@ render();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { CSS.registerProperty({ name: "--lv", syntax: "<number>", inherits: true, initialValue: "0" }); } catch (e) {}
   var st = document.createElement("style");
-  st.textContent = "@keyframes lovely-lv{0%,12%{--lv:0}50%,62%{--lv:1}100%{--lv:0}}html{animation:lovely-lv 18s ease-in-out infinite}";
+  st.textContent = "@keyframes lovely-lv{0%,100%{--lv:0}}html{animation:none}"; /* the site has no red shade any more: the survey stays pink */
   document.head.appendChild(st);
 
   /* --- color math (sRGB <-> OKLCH) --- */
