@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pdrayday.github.io/swell-survey/img/og-lovely-5.jpg">
-<meta name="theme-color" content="#f4cfd6">
+<meta name="theme-color" content="#f6d3e1">
 <meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +32,10 @@ window.SWELL_ENDPOINT = "https://script.google.com/macros/s/AKfycbyG63E6rQyNNm7R
 <style>
 :root{
   color-scheme: only light;
-  --bg:#f4cfd6; --bg-2:#f4c2cf; --surface:#eec0c9; --surface-2:#f2b8c7;
+  --bg:#f6d3e1; --bg-2:#f4c2cf; --surface:#eec0c9; --surface-2:#f2b8c7;
   --fg:#b93a58; --muted:#b93a58; --line:rgba(255,255,255,.7);
-  --ink:#fff; --ink-2:#fff5fb; --on-ink:#e04677; --pink:#e04677; --stage:#fbd6df;
-  --card:#fff6f8; --sel:#e04677; --deep:#a3304e;
+  --ink:#fff; --ink-2:#fff5fb; --on-ink:#a0225a; --pink:#a0225a; --stage:#fbd6df;
+  --card:#fff6f8; --sel:#a0225a; --deep:#a0225a;
   --red:#d93a1f; --red-deep:#d93a1f;
   --display:"Source Serif 4","Source Serif Pro",Georgia,serif;
   --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
@@ -103,7 +104,7 @@ main{padding-block:clamp(26px,5vw,56px) 40px}
 /* question card */
 .q{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,28px);margin-bottom:16px;box-shadow:0 18px 40px -30px rgba(80,20,40,.45);scroll-margin-top:90px;transition:box-shadow .25s}
 .q.err{box-shadow:0 0 0 2.5px var(--pink),0 18px 40px -30px rgba(80,20,40,.45)}
-.q .qt{font:600 clamp(18px,2vw,21px)/1.3 var(--body);letter-spacing:-.015em;color:#a3304e}
+.q .qt{font:600 clamp(18px,2vw,21px)/1.3 var(--body);letter-spacing:-.015em;color:#a0225a}
 .q .qh{font-size:14.5px;color:var(--muted);margin-top:6px}
 .q .qb{margin-top:16px}
 .q .req{color:var(--pink)}
@@ -113,7 +114,7 @@ main{padding-block:clamp(26px,5vw,56px) 40px}
 /* choice pills */
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .opts.wide{grid-template-columns:1fr}
-.opt{position:relative;display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 16px;border-radius:16px;border:2px solid transparent;background:#fbe4e9;cursor:pointer;font:500 15.5px/1.3 var(--body);color:#a3304e;transition:transform .35s var(--spring),border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.opt{position:relative;display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 16px;border-radius:16px;border:2px solid transparent;background:#fbe4e9;cursor:pointer;font:500 15.5px/1.3 var(--body);color:#a0225a;transition:transform .35s var(--spring),border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
 .opt:hover{background:#f8d8e0}
 .opt:active{transform:scale(.97);transition-duration:.08s}
 .opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #eba6b6;background:#fff;transition:border .25s var(--spring)}
@@ -126,7 +127,7 @@ main{padding-block:clamp(26px,5vw,56px) 40px}
 
 /* scales */
 .scale{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
-.scale button{border:2px solid transparent;background:#fbe4e9;border-radius:12px;padding:12px 0;font:700 16px/1 var(--body);color:#a3304e;cursor:pointer;transition:transform .3s var(--spring),background .2s,color .2s}
+.scale button{border:2px solid transparent;background:#fbe4e9;border-radius:12px;padding:12px 0;font:700 16px/1 var(--body);color:#a0225a;cursor:pointer;transition:transform .3s var(--spring),background .2s,color .2s}
 .scale button:active{transform:scale(.9)}
 .scale button[aria-pressed="true"]{background:var(--sel);color:#fff}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px;gap:12px}
@@ -135,7 +136,7 @@ main{padding-block:clamp(26px,5vw,56px) 40px}
 /* matrix */
 .mx{display:grid;gap:8px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#fbe4e9}
-.mrow b{font-weight:600;font-size:15.5px;color:#a3304e}.mrow small{display:block;color:var(--muted);font-size:12.5px}
+.mrow b{font-weight:600;font-size:15.5px;color:#a0225a}.mrow small{display:block;color:var(--muted);font-size:12.5px}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:#fff}
 .seg button{border:0;background:none;padding:8px 12px;border-radius:999px;font:600 13px/1 var(--body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--sel);color:#fff}
@@ -147,18 +148,18 @@ main{padding-block:clamp(26px,5vw,56px) 40px}
 @media (max-width:620px){.mrow{grid-template-columns:1fr}.seg{width:100%}.seg button{flex:1;padding-inline:4px}}
 
 /* text */
-input[type=text],input[type=email],input[type=number],textarea{width:100%;border:2px solid #f3cdd6;background:#fff;border-radius:16px;padding:14px 16px;font:500 16px/1.4 var(--body);color:#a3304e;outline:none;transition:border-color .2s}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;border:2px solid #f3cdd6;background:#fff;border-radius:16px;padding:14px 16px;font:500 16px/1.4 var(--body);color:#a0225a;outline:none;transition:border-color .2s}
 input:focus,textarea:focus{border-color:var(--sel)}
 textarea{min-height:110px;resize:vertical}
-.sel{width:100%;border:2px solid #f3cdd6;background:#fff;border-radius:16px;padding:14px 16px;font:600 16px/1.4 var(--body);color:#a3304e;outline:none;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#e04677 50%),linear-gradient(135deg,#e04677 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.sel{width:100%;border:2px solid #f3cdd6;background:#fff;border-radius:16px;padding:14px 16px;font:600 16px/1.4 var(--body);color:#a0225a;outline:none;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a0225a 50%),linear-gradient(135deg,#a0225a 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
 .sel:focus{border-color:var(--sel)}
 .money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.money label{display:grid;gap:6px;padding:12px;border-radius:16px;background:#fbe4e9;font:600 14.5px/1.3 var(--body);color:#a3304e}
+.money label{display:grid;gap:6px;padding:12px;border-radius:16px;background:#fbe4e9;font:600 14.5px/1.3 var(--body);color:#a0225a}
 .money .in{position:relative}.money .in span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
 .money input{padding-left:44px}
 @media (max-width:560px){.money{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chips button{border:0;background:#fbe4e9;color:#a3304e;border-radius:999px;padding:8px 12px;font:600 13.5px/1 var(--body);cursor:pointer}
+.chips button{border:0;background:#fbe4e9;color:#a0225a;border-radius:999px;padding:8px 12px;font:600 13.5px/1 var(--body);cursor:pointer}
 .chips button:active{transform:scale(.95)}
 .chips button[aria-pressed="true"]{background:var(--sel);color:#fff}
 .wn{display:grid;gap:10px}
@@ -166,7 +167,7 @@ textarea{min-height:110px;resize:vertical}
 .wnrow.miss{box-shadow:inset 0 0 0 2px var(--pink)}
 .wnh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .wnh img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#fff}
-.wnh b{font:700 16px/1.2 var(--body);color:#a3304e}
+.wnh b{font:700 16px/1.2 var(--body);color:#a0225a}
 .wnrow .chips{margin:0}
 
 /* image picks */
@@ -179,7 +180,7 @@ textarea{min-height:110px;resize:vertical}
 .pick .pi.duo{display:flex;align-items:flex-end;justify-content:center;gap:4px}
 .pick .pi.duo img{max-height:160px}
 .pick .pi.duo img+img{max-height:176px}
-.pick .pl{padding:10px 14px 12px;font:700 15px/1.2 var(--body);color:#a3304e;background:#fbe4e9}
+.pick .pl{padding:10px 14px 12px;font:700 15px/1.2 var(--body);color:#a0225a;background:#fbe4e9}
 .pick[aria-pressed="true"]{border-color:var(--sel);box-shadow:0 14px 30px -18px rgba(201,87,127,.7)}
 .pick .ck{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--sel);display:grid;place-items:center;opacity:0;transform:scale(.4);transition:transform .35s var(--spring),opacity .2s}
 .pick[aria-pressed="true"] .ck{opacity:1;transform:none}
@@ -191,10 +192,10 @@ textarea{min-height:110px;resize:vertical}
 @media (max-width:440px){.specs{grid-template-columns:1fr}}
 .spec{position:relative;border:3px solid transparent;border-radius:20px;background:#fff;padding:16px 16px 14px;text-align:left;cursor:pointer;display:grid;gap:8px;align-content:start;transition:transform .35s var(--spring),border-color .2s;box-shadow:0 10px 24px -20px rgba(80,20,40,.6)}
 .spec:active{transform:scale(.97)}
-.spec h4{margin:0;font:700 20px/1.05 var(--body);color:#a3304e}
+.spec h4{margin:0;font:700 20px/1.05 var(--body);color:#a0225a}
 .spec dl{margin:0;display:grid;gap:6px}
 .spec dl div{display:grid;grid-template-columns:86px 1fr;gap:8px;font-size:13.5px;line-height:1.3;padding-top:6px;border-top:1px solid #f6d9e0}
-.spec dt{color:var(--muted);font-weight:600}.spec dd{margin:0;color:#a3304e;font-weight:600}
+.spec dt{color:var(--muted);font-weight:600}.spec dd{margin:0;color:#a0225a;font-weight:600}
 .spec[aria-pressed="true"]{border-color:var(--sel)}
 .spec[aria-pressed="true"] .ck{opacity:1;transform:none}
 .spec .ck{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--sel);display:grid;place-items:center;opacity:0;transform:scale(.4);transition:transform .35s var(--spring),opacity .2s}
@@ -206,7 +207,7 @@ textarea{min-height:110px;resize:vertical}
 .show .stage.fill{padding:0}.show .stage.fill img{width:100%;height:100%;object-fit:cover}
 .show .stage.blue{background:radial-gradient(ellipse 80% 70% at 50% 35%,#fff 0%,#fde0da 72%)}
 .show .stage img{max-height:300px;width:auto}
-.show figcaption{text-align:center;font:700 15px/1.3 var(--body);margin-top:10px;color:#a3304e}
+.show figcaption{text-align:center;font:700 15px/1.3 var(--body);margin-top:10px;color:#a0225a}
 .show figure{margin:0;display:grid;justify-items:center}
 .photo{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,10,20,.45)}
 .photo img{width:100%}
@@ -216,20 +217,20 @@ textarea{min-height:110px;resize:vertical}
 @media (max-width:700px){.concept{grid-template-columns:1fr}.show{grid-template-columns:1fr 1fr}}
 .how{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:h}
 .how li{counter-increment:h;position:relative;padding:14px 14px 14px 52px;border-radius:16px;background:var(--surface);font-size:15px;line-height:1.35}
-.how li b{display:block;color:#a3304e}
+.how li b{display:block;color:#a0225a}
 .how li::before{content:counter(h);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--pink);font:700 13px/1 var(--body)}
 @media (max-width:560px){.how{grid-template-columns:1fr}}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .plans.one{grid-template-columns:1.3fr 1fr}
-.plan strong{color:#a3304e}
+.plan strong{color:#a0225a}
 .plan.ex{background:var(--surface)}
 .plan{background:#fff;border-radius:18px;padding:16px;display:grid;gap:4px;align-content:start;box-shadow:0 10px 24px -20px rgba(80,20,40,.6)}
 .plan span{font:700 11.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
-.plan b{font:700 19px/1.2 var(--body);color:#a3304e}
+.plan b{font:700 19px/1.2 var(--body);color:#a0225a}
 .plan p{font-size:14.5px;color:var(--muted);line-height:1.4}
 @media (max-width:700px){.plans{grid-template-columns:1fr}}
 .note{background:var(--surface);border-radius:18px;padding:16px 18px;font-size:15px;margin-bottom:18px}
-.note b{color:#a3304e}
+.note b{color:#a0225a}
 
 /* nav buttons */
 .navb{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
@@ -259,15 +260,15 @@ footer{padding:20px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
 <style id="survey-site-look">
 /* Dec 20: like the live site: light pink header, deep rose logo and text */
 html body header.top{background:rgba(248,222,233,.96)!important}
-html body header.top :is(.tabs button,#count){color:#a9466f!important}
-html body header.top .tabs button.on{background:transparent!important;box-shadow:inset 0 0 0 1.5px #fff!important;color:#a9466f!important}
-html body .prog{background:rgba(169,70,111,.15)!important}html body .prog i{background:#cf7d9e!important}
+html body header.top :is(.tabs button,#count){color:#a0225a!important}
+html body header.top .tabs button.on{background:transparent!important;box-shadow:inset 0 0 0 1.5px #fff!important;color:#a0225a!important}
+html body .prog{background:rgba(160,34,90,.15)!important}html body .prog i{background:#cf7d9e!important}
 html body header.top .logo img{filter:none!important}
-html body .hero{background:linear-gradient(180deg,#fbe9f1 0%,#f6d0df 60%,#f1bfd3 100%)!important;color:#a9466f!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
+html body .hero{background:linear-gradient(180deg,#fbe9f1 0%,#f6d0df 60%,#f1bfd3 100%)!important;color:#a0225a!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
 html body .hero::before,html body .hero::after{display:none!important}
-html body .hero :is(h1,h1 em,p,span,b,.kick,.facts span,.pill){color:#a9466f!important;-webkit-text-fill-color:#a9466f!important;text-shadow:none!important}
+html body .hero :is(h1,h1 em,p,span,b,.kick,.facts span,.pill){color:#a0225a!important;-webkit-text-fill-color:#a0225a!important;text-shadow:none!important}
 html body .hero :is(.kick,.facts span,.badge){border-color:#fff!important;background:rgba(255,255,255,.35)!important}
-html body .hero .facts span::before{background:#a9466f!important}
+html body .hero .facts span::before{background:#a0225a!important}
 </style>
 </head>
 <body>
@@ -291,7 +292,7 @@ const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Mat
 
 /* ---------- the six shakes for the head-to-head questions ---------- */
 const SHAKES = {
-  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=230"], size:"14oz (also 8oz Mini and 16oz 45g)", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
+  swell:   {name:"Lovely",                       imgs:["img/l_sizes.webp?v=tt1"], size:"14oz (also 8oz Mini and 16oz 45g)", cal:"170", pro:"30g", sug:"4g total", swt:"Sucralose, a little allulose, monk fruit, stevia", extra:"Collagen peptides, iron (25% DV), lactose-free"},
   alani:   {name:"Alani Nu Protein Shake",      imgs:["img/c_alani.webp"],    size:"12oz", cal:"160", pro:"30g", sug:"3g total / 2g added", swt:"Sucralose, ace-K", extra:"None"},
   vital:   {name:"Vital Proteins Collagen & Protein", imgs:["img/c_vital.webp"], size:"11oz", cal:"Not listed", pro:"30g (10g collagen)", sug:"0g added", swt:"No artificial sweeteners", extra:"10g collagen"},
   boost:   {name:"Boost Women",                 imgs:["img/c_boost.webp"],    size:"8oz",  cal:"180", pro:"15g", sug:"Not listed", swt:"Sucralose (plus carrageenan)", extra:"Iron"},
@@ -363,11 +364,11 @@ const S = [
   {id:"spec_pick", t:"Based ONLY on what's inside, which one would you buy?", type:"specpick", req:1},
   {id:"spec_why", t:"What made you pick that one?", type:"text", req:1, ph:"One sentence is perfect"}
  ]},
- {id:"brand", tab:"Brand", kick:"Part 6 of 11", title:"Meet <em>Lovely</em>", sub:"A premium protein shake made with women in mind that tastes like a milkshake. Three bottles: the Lovely Mini (15g protein, 8oz, bright pink), Lovely 30g (14oz, light blush) and Lovely 45g (16oz, deep pink). All have collagen peptides, iron + vitamin C, and zero lactose.", show:"brand", qs:[
+ {id:"brand", tab:"Brand", kick:"Part 6 of 11", title:"Meet <em>Lovely</em>", sub:"A premium protein shake made with women in mind that tastes like a milkshake. Three bottles: the Lovely Mini (15g protein, 8oz, bright pink), Lovely 30g (14oz, light blush) and Lovely 45g (16oz, deep rose). All have collagen peptides, iron + vitamin C, and zero lactose.", show:"brand", qs:[
   {id:"words", t:"Which words best describe how Lovely looks?", h:"Pick your top 5.", type:"multi", max:5, req:1, o:["Premium","Clean","Aesthetic","Feminine","Cute","Girly","Healthy","Fun","Trustworthy","Expensive-looking","Gym-ready","Luxury","Cheap","Boring","Childish","Medical","Too pink"]},
   {id:"r_appetite", t:"How tasty does it look?", type:"scale", n:5, req:1, lo:"Not at all", hi:"I want one now"},
   {id:"r_forme", t:"How much does Lovely feel made for someone like you?", type:"scale", n:5, req:1, lo:"Not for me", hi:"Made for me"},
-  {id:"colors", t:"How likely would you buy each of these, just based on the color?", h:"1 = hard no, 5 = very likely.", type:"matrix", n:5, lo:"Hard no", hi:"Very likely", req:1, rows:[["color_mini","Bright pink Mini (15g)"],["color_pink","Light blush bottle (30g)"],["color_red","Deep pink bottle (45g)"],["color_together","The three pinks together as a brand"]]},
+  {id:"colors", t:"How likely would you buy each of these, just based on the color?", h:"1 = hard no, 5 = very likely.", type:"matrix", n:5, lo:"Hard no", hi:"Very likely", req:1, rows:[["color_mini","Bright pink Mini (15g)"],["color_pink","Light blush bottle (30g)"],["color_red","Deep rose bottle (45g)"],["color_together","The three pinks together as a brand"]]},
   {id:"bottle_first", t:"Which bottle would you reach for first?", type:"single", req:1, o:["Lovely Mini · 15g · 8oz","Lovely · 30g · 14oz","Lovely 45g · 16oz","Depends on the day"]},
   {id:"name_fit", t:"How much do you like the name \"Lovely\"?", type:"scale", n:5, req:1, lo:"Dislike", hi:"Love it"},
   {id:"change", t:"If you could change ONE thing about the look, what would it be?", type:"text", ph:"Color, bottle shape, logo, font…"}
@@ -385,11 +386,11 @@ const S = [
   {id:"cancel_risk", t:"What would make you cancel a subscription?", h:"Check all that apply.", type:"multi", req:1, o:["Getting bored of the flavors","Bottles piling up","The price going up","Hard to skip a delivery","The taste changing","Finding something cheaper","Nothing really"], showIf:a=>["12-pack","24-pack","Depends on the month"].includes(a.pack_size)},
   {id:"intent_sub", t:"At $98 for a 24-pack (about $4.08 a shake), how likely are you to subscribe?", type:"scale", n:5, req:1, lo:"Hard no", hi:"Very likely"},
   {id:"price_box24", t:"What's the most you'd pay for a 24-pack of Lovely 30g?", h:"That's 24 bottles, about 2 to 4 weeks of shakes.", type:"single", req:1, o:["Under $80","$80–94","$95–109","$110–124","$125+"]},
-  {id:"sub_size", t:"If you subscribed, which bottle would your box be?", type:"single", req:1, o:["Lovely Mini 15g ($78 a 24-pack)","Lovely 30g ($98 a 24-pack)","Lovely 45g ($119.76 a 24-pack)","I'd switch between them","I wouldn't subscribe"]},
+  {id:"sub_size", t:"If you subscribed, which bottle would your box be?", type:"single", req:1, o:["Lovely Mini 15g ($81 a 24-pack)","Lovely 30g ($98 a 24-pack)","Lovely 45g ($119.76 a 24-pack)","I'd switch between them","I wouldn't subscribe"]},
   {id:"price_mini", t:"What's the most you'd pay per bottle for the Lovely Mini (15g, 8oz) on subscription?", type:"single", req:1, o:["Under $2.50","$2.50–2.99","$3.00–3.49","$3.50–3.99","$4+","I wouldn't buy the Mini"]},
   {id:"price_45", t:"And per bottle for Lovely 45g (16oz) on subscription?", type:"single", req:1, o:["Under $4","$4.00–4.49","$4.50–4.99","$5.00–5.49","$5.50+","I wouldn't buy the 45g"]}
  ]},
- {id:"gummies", tab:"Gummies", kick:"Part 8 of 11", title:"Six <em>gummies</em>, all heart-shaped", sub:"Lovely also makes gummies: 60 to a tin, or a 30-pack bag of 10-gummy pouches. Each comes in Watermelon, Blue Raspberry and Sour Apple.", show:"gummies", qs:[
+ {id:"gummies", tab:"Gummies", kick:"Part 8 of 11", title:"Six <em>gummies</em> + stick packs", sub:"Lovely also makes gummies: 60 to a tin, or a 30-pack bag of 10-gummy pouches. Each comes in Watermelon, Blue Raspberry and Sour Apple. Last question: Protein Stick Packs.", show:"gummies", qs:[
   {id:"gum_interest", t:"On a scale of 0 to 5, how interested would you be in buying each one?", h:"0 = I don't care about it at all. 5 = I need this product yesterday.", type:"matrix", n:6, start:0, lo:"Don't care at all", hi:"Need it yesterday", req:1, rows:[
     ["gi_creatine","Creatine + Collagen","3g creatine and collagen peptides in every heart. One a day."],["gi_greens","Super Greens","Spirulina, kale, spinach, broccoli, mushrooms, fiber, iron + vitamin C."],["gi_energy","Energy","5mg caffeine a gummy with L-theanine, L-carnitine and citicoline. Take one or a few."],["gi_protein","Protein","2g whey protein a gummy."],["gi_hydration","Health + Hydration","Electrolytes, magnesium, zinc and vitamin C."],["gi_nootropic","Nootropic Mushroom","Lion's mane, cordyceps, reishi, maitake and chaga for focus."]]},
   {id:"gum_buy", t:"Which of these would you actually buy in the first month?", h:"Check all that apply.", type:"multi", req:1, o:["Creatine + Collagen","Super Greens","Energy","Protein","Health + Hydration","Nootropic Mushroom","None of these"]},
@@ -398,7 +399,11 @@ const S = [
   {id:"gum_price_tin", t:"What's the most you'd pay for a 60-gummy tin of Super Greens, Energy, Protein, Hydration or Nootropic?", h:"About a month's supply.", type:"single", req:1, o:["Under $15","$15–19","$20–24","$25–29","$30–34","$35+"]},
   {id:"gum_price_cr", t:"And for a 60-gummy tin of Creatine + Collagen?", h:"3g of creatine a gummy, so one tin is two months.", type:"single", req:1, o:["Under $25","$25–34","$35–44","$45–54","$55–64","$65+"]},
   {id:"gum_sub", t:"If a gummy subscription saved 25% and shipped free, what's the most you'd pay per month for a 30-pack bag (300 gummies)?", type:"single", req:1, o:["Under $40","$40–49","$50–59","$60–69","$70–89","$90+","I wouldn't subscribe to gummies"]},
-  {id:"gum_why", t:"What would make you pick Lovely gummies over the ones you can already buy?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Heart shape and the look","Lower sugar","Fewer gummies per dose","Arrives in my shake box","A lab test on every batch","Flavors I actually like","The price","Nothing, I'd stick with what I buy now"]}
+  {id:"gum_why", t:"What would make you pick Lovely gummies over the ones you can already buy?", h:"Pick your top 3.", type:"multi", max:3, req:1, o:["Heart shape and the look","Lower sugar","Fewer gummies per dose","Arrives in my shake box","A lab test on every batch","Flavors I actually like","The price","Nothing, I'd stick with what I buy now"]},
+  {id:"stick_size", t:"Lovely also makes Protein Stick Packs: a bag of 30 single-serve sticks of whey protein powder, in the same five flavors as the shakes. Which would you buy?", h:"Check all that apply. Subscribers save 25%.", type:"multi", req:1, o:["15g a stick, $64.99 a bag","30g a stick, $79.99 a bag","45g a stick, $94.99 a bag","I'd rather have the bottles","I wouldn't buy stick packs"]},
+  {id:"stick_mix", t:"A bag can be one flavor, or Your Flavors: you pick how many of each of the five go in your 30.", h:"Same price either way.", type:"single", req:1, o:["I'd build my own mix every time","I'd mostly pick one flavor","I'd try a mix once, then settle on one","Doesn't matter to me"]},
+  {id:"shaker", t:"Lovely's shaker bottle: satin finish in 18 colors, matching flip cap and loop, outline or filled logo. It's free with your first box (or for 100 points); otherwise $16.99, or $39.99 for a 3-pack. Would you buy one beyond the free one?", type:"single", req:1, o:["Yes, one in another color","Yes, the 3-pack","Only the free one","I use my own bottle"]},
+  {id:"shaker_color", t:"Which shaker color would you pick first?", type:"single", req:0, o:["Powder Blush","Dusty Rose","Candy Pink","Cherry Red","Tangerine","Golden Yellow","Sage","Emerald","Turquoise","Royal Blue","Midnight Navy","Lilac","Deep Plum","Light Tan","Espresso","Pearl Gray","Charcoal","Black"]}
  ]},
  {id:"fridges", tab:"Lovely Pass", kick:"Part 9 of 11", title:"Lovely <em>fridges</em> + Lovely Pass", sub:"Lovely Pass is one membership that works for your box at home and the Lovely fridge after class.", show:"fridge", qs:[
   {id:"pass_likely", t:"At $19 a month, how likely are you to get Lovely Pass?", type:"scale", n:5, req:1, lo:"Hard no", hi:"Very likely"},
@@ -486,11 +491,11 @@ function renderQ(q, n){
 
 function symbol(){ try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur().code}).formatToParts(0).find(p=>p.type==="currency").value; } catch(e){ return "$"; } }
 function showcase(kind){
-  if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$98 a box of 30g</strong> (about $4.08 a shake). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box of 30g).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">12-packs: $57 subscribed for 30g ($4.75 a shake), $66 for 45g, $48 for the Mini, plus $9.99 shipping. Lovely Mini 15g: $78 a 24-pack subscribed ($3.25 a shake), $4.49 one time. Lovely 45g (the deep pink 16oz bottle): $119.76 a 24-pack subscribed ($4.99 a shake), $7 one time.</p>`;
-  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=230" alt="Lovely Mini 15g, Lovely 30g and Lovely 45g bottles side by side"></figure><figure class="stage"><img src="img/l_lineup.webp?v=230" alt="Lovely lineup: all five flavors, with the 45g in the middle"></figure></div>
-  <div class="show"><div class="photo"><img src="img/l_reformer.webp?v=230" alt="Lovely after a hot Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp?v=230" alt="Lovely after a mat class" loading="lazy"></div></div>`;
-  if (kind==="gummies") return `<div class="show"><figure class="stage fill"><img src="img/l_gummyline.webp?v=230" alt="The six Lovely gummy tins: Creatine + Collagen (pink), Super Greens (green), Energy (gold), Protein (red satin), Health + Hydration (blue) and Nootropic Mushroom (white)"></figure></div>`;
-  if (kind==="fridge") return `<div class="concept"><div class="photo"><img src="img/l_fridge.webp?v=230" alt="A Lovely fridge after a Pilates class: tap your pass, grab a cold shake"></div><div class="phones"><img src="img/l_pass.webp?v=230" alt="Lovely Pass with QR code"><img src="img/l_map.webp?v=230" alt="Map of nearby Lovely fridges"></div></div>
+  if (kind==="price") return `<div class="plans"><div class="plan"><span>Most popular</span><b>Subscribe &amp; save</b><p>A 24-pack every 2 or 4 weeks. <strong>$98 a box of 30g</strong> (about $4.08 a shake). Free shipping, double points, mix any flavors, skip or pause anytime.</p></div><div class="plan"><span>One time</span><b>24-pack</b><p>Order whenever you want. <strong>$5 a shake</strong> ($119.99 a box of 30g).</p></div><div class="plan"><span>On the go</span><b>Single bottle</b><p>Grab a cold one at a Lovely fridge for <strong>$5</strong>.</p></div></div><p class="note">12-packs: $57 subscribed for 30g ($4.75 a shake), $66 for 45g, $48 for the Mini, plus $9.99 shipping. Lovely Mini 15g: $81 a 24-pack subscribed ($3.38 a shake), $4.49 one time. Lovely 45g (the deep rose 16oz bottle): $119.76 a 24-pack subscribed ($4.99 a shake), $7 one time.</p>`;
+  if (kind==="brand") return `<div class="show"><figure class="stage fill"><img src="img/l_sizes.webp?v=tt1" alt="Lovely Mini 15g, Lovely 30g and Lovely 45g bottles side by side"></figure><figure class="stage"><img src="img/l_lineup.webp?v=tt1" alt="Lovely lineup: all five flavors, with the 45g in the middle"></figure></div>
+  <div class="show"><div class="photo"><img src="img/l_reformer.webp?v=tt1" alt="Lovely after a hot Pilates class" loading="lazy"></div><div class="photo"><img src="img/l_matclass.webp?v=tt1" alt="Lovely after a mat class" loading="lazy"></div></div>`;
+  if (kind==="gummies") return `<div class="show"><figure class="stage fill"><img src="img/l_gummyline.webp?v=tt1" alt="The six Lovely gummy tins: Creatine + Collagen (pink), Super Greens (green), Energy (gold), Protein (red satin), Health + Hydration (blue) and Nootropic Mushroom (white)"></figure><figure class="stage fill"><img src="img/l_sticks.webp?v=tt1" alt="Lovely Protein Stick Packs in 15g, 30g and 45g, each a bag of 30 sticks" loading="lazy"></figure></div>`;
+  if (kind==="fridge") return `<div class="concept"><div class="photo"><img src="img/l_fridge.webp?v=tt1" alt="A Lovely fridge after a Pilates class: tap your pass, grab a cold shake"></div><div class="phones"><img src="img/l_pass.webp?v=tt1" alt="Lovely Pass with QR code"><img src="img/l_map.webp?v=tt1" alt="Map of nearby Lovely fridges"></div></div>
   <ol class="how"><li><b>Join in the Lovely app</b>Pick a plan, card on file.</li><li><b>Find a fridge</b>At studios, gyms, campuses and more, on a map.</li><li><b>Tap your Lovely Pass</b>The door unlocks and you grab a cold shake. Auto checkout in seconds.</li><li><b>Or get boxes delivered</b>A 24-pack of your flavors every 2 or 4 weeks, on the same pass.</li></ol>
   <div class="plans one"><div class="plan"><span>How Lovely Pass works</span><b>$19 a month</b><p>5 fridge shakes included every month. Extra fridge shakes are $4.25 instead of $5 ($4.99 instead of $7 for the 45g). Every $1 earns 1 point, and 50 points is a free shake. Box subscribers earn double points.</p></div><div class="plan ex"><span>Example</span><b>8 fridge shakes a month</b><p>Without the pass: 8 × $5 = $40. With Lovely Pass: $19 + 3 extras × $4.25 = $31.75, and you're earning points.</p></div></div>`;
   return "";
@@ -504,7 +509,7 @@ function render(){
       <div><p class="kick">Lovely taste panel</p><h1>Help us build the shake <em>you'd actually want.</em></h1></div>
       <p class="lead">Lovely is the protein shake you actually want to drink: premium, and it tastes like a milkshake. Before we launch, we want your honest take on the look, the taste you're after, the price, and where you'd want to grab one.</p>
       <div class="facts"><span>About 6 minutes</span><span>11 quick parts</span><span>Anonymous</span><span>Free sample for early access</span></div>
-      <div class="stage"><img src="img/l_lineup.webp?v=15" alt="Lovely bottles: pink 30g and red 50g"></div>
+      <div class="stage"><img src="img/l_lineup.webp?v=tt1" alt="Lovely bottles: pink 30g and red 50g"></div>
       <div><button class="btn big" id="start" type="button">${Object.keys(A).length?"Pick up where you left off":"Start the survey"} →</button></div>
     </section>`;
     $("#start").onclick = () => go(0);
@@ -532,10 +537,10 @@ document.addEventListener("click", e => {
     const q = findQ(qid); const v = d.v;
     if (q.type==="multi"){
       let cur = Array.isArray(A[qid]) ? A[qid].slice() : [];
-      const exclusive = /^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me|Nothing, I'd stick with what I buy now)$/.test(v);
+      const exclusive = /^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me|Nothing, I'd stick with what I buy now|I wouldn't buy stick packs)$/.test(v);
       if (cur.includes(v)) cur = cur.filter(x=>x!==v);
       else {
-        if (exclusive) cur = [v]; else cur = cur.filter(x=>!/^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me|Nothing, I'd stick with what I buy now)$/.test(x));
+        if (exclusive) cur = [v]; else cur = cur.filter(x=>!/^(Prefer not to say|None|Nowhere|None of these|I don't buy them|I don't know what most of these are|Nothing really|Not focused on it|Nothing would|Nothing, 12 is right for me|Nothing, I'd stick with what I buy now|I wouldn't buy stick packs)$/.test(x));
         if (q.max && cur.length >= q.max){ toast(`Top ${q.max} only. Tap one to remove it first.`); return; }
         if (!exclusive) cur.push(v);
       }
@@ -623,7 +628,7 @@ function renderDone(){
   $("#app").innerHTML = `<section class="screen done-card">
     <p class="kick">All done</p><h1>Thank you, <em>truly.</em></h1>
     <p class="lead" style="color:var(--muted);max-width:30em">Your answers go straight into how Lovely looks, tastes and gets to you. ${A.email?"We'll email you when early access opens.":""}</p>
-    <div class="stage"><img src="img/l_sizes.webp?v=15" alt=""></div>
+    <div class="stage"><img src="img/l_sizes.webp?v=tt1" alt=""></div>
     ${window.__swellPreview?'<p class="small">Preview mode: this response was not recorded. Connect the Google Sheet to start collecting.</p>':""}
   </section>`;
   header();
@@ -638,7 +643,7 @@ function ripple(b, e){
 }
 function confetti(){
   const c = document.createElement("div"); c.className = "confetti"; c.style.left = innerWidth/2+"px"; c.style.top = innerHeight/3+"px";
-  const cols = ["#fff","#e04677","#d93a1f","#fbd6df","#b93a58"];
+  const cols = ["#fff","#a0225a","#d93a1f","#fbd6df","#b93a58"];
   for (let i=0;i<70;i++){ const p = document.createElement("i"); const a = Math.random()*Math.PI*2, d = 140+Math.random()*320;
     p.style.cssText = `background:${cols[i%cols.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+200}px;--r:${Math.random()*720-360}deg`; c.appendChild(p); }
   document.body.appendChild(c); setTimeout(()=>c.remove(), 1600);
@@ -794,7 +799,7 @@ render();
   }
   addEventListener("resize", function () { [].forEach.call(document.querySelectorAll("img"), function (im) { if (im.__lvi) syncImg(im); }); });
   var st2 = document.createElement("style");
-  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f4cfd6,#d9503f calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
+  st2.textContent = ".lv-red-img{position:absolute;margin:0 !important;max-width:none !important;pointer-events:none;opacity:var(--lv);z-index:1;user-select:none}html{background-color:color-mix(in srgb,#f6d3e1,#cf7d9e calc(var(--lv) * 100%)) !important}html body::before{background:color-mix(in srgb,#f6d3e1,#cf7d9e calc(var(--lv) * 100%)) !important}.lv-red{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--lv);border-radius:inherit;display:block}";
   document.head.appendChild(st2);
   function run() {
     [].forEach.call(document.styleSheets, function (s) { if (s.ownerNode === st || s.ownerNode === st2) return; try { walk(s.cssRules); } catch (e) {} });
@@ -804,7 +809,7 @@ render();
     });
   }
   /* the phone's status-bar strip and the browser tint follow the cycle too */
-  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f4cfd6"; document.head.appendChild(meta); }
+  var meta = document.querySelector('meta[name="theme-color"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; meta.content = "#f6d3e1"; document.head.appendChild(meta); }
   function tick() {
     var lv = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lv")) || 0;
     var a = [244, 207, 214], b = [217, 80, 63], c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * lv); });
@@ -835,37 +840,37 @@ render();
 })();
 </script>
 <style id="rose-only-dec20">
-/* Dec 20 (2): only the site's pinks. Deep rose #a9466f text and logo everywhere; light pink #f8dee9 backgrounds;
+/* Dec 20 (2): only the site's pinks. Deep rose #a0225a text and logo everywhere; light pink #f8dee9 backgrounds;
    pills and buttons light pink with a white ring, selected = white with deep rose text. The hero alone mirrors the site's
    two satin shades: petal with a rose outline, rose with a white outline, swapping every 8 s. */
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body{background:#f8dee9!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body *:not(#no-satin-hero):not(#no-satin-hero *){color:#a9466f!important;-webkit-text-fill-color:#a9466f!important;text-shadow:none!important;text-decoration-color:currentColor!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.pos,.neg,.win,.lose,.good,.bad,.y,.n,.rk-l,.rk-m,.rk-h,.gcell,.us,.hi,.ok,.warn,.hot,.best)>*:not(img){color:#a9466f!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.tag,.pill,.chip,.bk,.lp-chip,.lp-pills span,.lp-sz button,.hs-chip,.btn,button,.seg button,.tabs a,.badge,.kicker,.eyebrow-pill){background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important;border:0!important;color:#a9466f!important;-webkit-text-fill-color:#a9466f!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.tag,.pill,.chip,.lp-chip,.lp-pills span,.lp-sz button,.hs-chip,.btn,button,.seg button,.tabs a,.badge):is(.on,.sel,.active,[aria-pressed="true"],[aria-selected="true"],[aria-current]),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lp-pills span.on{background:#fff!important;color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body *:not(#no-satin-hero):not(#no-satin-hero *){color:#a0225a!important;-webkit-text-fill-color:#a0225a!important;text-shadow:none!important;text-decoration-color:currentColor!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.pos,.neg,.win,.lose,.good,.bad,.y,.n,.rk-l,.rk-m,.rk-h,.gcell,.us,.hi,.ok,.warn,.hot,.best)>*:not(img){color:#a0225a!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.tag,.pill,.chip,.bk,.lp-chip,.lp-pills span,.lp-sz button,.hs-chip,.btn,button,.seg button,.tabs a,.badge,.kicker,.eyebrow-pill){background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important;border:0!important;color:#a0225a!important;-webkit-text-fill-color:#a0225a!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.tag,.pill,.chip,.lp-chip,.lp-pills span,.lp-sz button,.hs-chip,.btn,button,.seg button,.tabs a,.badge):is(.on,.sel,.active,[aria-pressed="true"],[aria-selected="true"],[aria-current]),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lp-pills span.on{background:#fff!important;color:#a0225a!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(td,th,tr,.win,.lose,.pos,.neg,.gcell,.y,.n,.hi,.ok,.stat.ok,li.ok,.us,.rk-l,.rk-m,.rk-h){background-color:transparent!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body tr.us td,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .uegrid>div.hi,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .stat.hi{background:rgba(255,255,255,.6)!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.card,.ue,.phase,.callout,.callout.warn,.callout.good,.offer,.offer.best,.qi,.stat,.tw,.story,.wc,.edu4,.edu4g>div,.uegrid>div,.lp-b,.lp-g,.lp-panel,.lp-pk div,.mapbox,.gloss>div,figure,.crimg figure,.stats>div,.kpi,.box,.note-card){background-color:rgba(255,255,255,.45)!important;background-image:none!important;border-color:rgba(255,255,255,.9)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lp-pk div.best{background:#fff!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(hr,.rule,td,th){border-color:rgba(169,70,111,.16)!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body table{border-color:rgba(169,70,111,.16)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(hr,.rule,td,th){border-color:rgba(160,34,90,.16)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body table{border-color:rgba(160,34,90,.16)!important}
 /* bars, dots and chart marks: deep rose and its lighter tints only */
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.bar>i,.rng i,.dot,.meter i,.fill,.track i,.prog i){background-color:#a9466f!important;background-image:none!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .bar.f>i{background:repeating-linear-gradient(135deg,#a9466f 0 6px,#cf7d9e 6px 12px)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.bar>i,.rng i,.dot,.meter i,.fill,.track i,.prog i){background-color:#a0225a!important;background-image:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .bar.f>i{background:repeating-linear-gradient(135deg,#a0225a 0 6px,#cf7d9e 6px 12px)!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .bar{background:transparent!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.track,.meter,.rngbg){background-color:rgba(255,255,255,.6)!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg :is(rect,circle,path,line,polyline,polygon,text)[fill]:not([fill="none"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]){fill:#a9466f!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg :is(rect,circle,path,line,polyline,polygon)[stroke]:not([stroke="none"]):not([stroke="#fff"]):not([stroke="white"]){stroke:#a9466f!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg text{fill:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg :is(rect,circle,path,line,polyline,polygon,text)[fill]:not([fill="none"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]){fill:#a0225a!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg :is(rect,circle,path,line,polyline,polygon)[stroke]:not([stroke="none"]):not([stroke="#fff"]):not([stroke="white"]){stroke:#a0225a!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body svg text{fill:#a0225a!important}
 /* bands and closing band: light pink, deep rose */
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin){background:#f8dee9!important;color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin){background:#f8dee9!important;color:#a0225a!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin)::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband,.satin)::after,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .lv-band{display:none!important;background:none!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband) :is(h1,h2,h3,p,em,.lede,.kick,.bk){color:#a9466f!important;-webkit-text-fill-color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.band,.endband) :is(h1,h2,h3,p,em,.lede,.kick,.bk){color:#a0225a!important;-webkit-text-fill-color:#a0225a!important}
 /* top bar like the site: light pink, deep rose */
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav.over,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body header.top{background:#f8dee9!important;border:0!important;box-shadow:none!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tabs a{background:transparent!important;box-shadow:none!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tabs a.on{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tgrp{color:#a9466f!important;opacity:.7}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .topnav .tgrp{color:#a0225a!important;opacity:.7}
 /* hero: the site's satin, two shades */
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero{background:#f6d2e1 url(img/hero_bd_w_petal.webp?v=1) center/cover no-repeat!important;color:#fff!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero::before,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body #no-satin-hero::after{display:none!important}
@@ -885,15 +890,27 @@ html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.sec,.sec.alt,.sec.ro
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .palbar span[title^="Pink"]{background:#cf7d9e!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .palbar span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.q,.q.o,.q.t,.q.s,.q.w,.lvl,.wallp,.wallp.g,span.av,.gcell,li.lo,li.ok,li.mid){background:rgba(255,255,255,.45)!important;background-image:none!important;box-shadow:inset 0 0 0 1.5px #fff!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.fund .f,.trk .fill,.fill.w,.hbar .fill,.funds .f){background:#a9466f!important;background-image:none!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.never li,.never,.mw2,.mw2 li){border-color:rgba(169,70,111,.22)!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .never.lbl{border-color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.fund .f,.trk .fill,.fill.w,.hbar .fill,.funds .f){background:#a0225a!important;background-image:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(.never li,.never,.mw2,.mw2 li){border-color:rgba(160,34,90,.22)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .never.lbl{border-color:#a0225a!important}
 </style>
 <script>/* hero shade clock: 8 s each, like the site */(function(){var h=document.querySelector("#no-satin-hero");if(!h)return;function t(){if(h.dataset.hold)return;h.classList.toggle("sec-pl",Math.floor(Date.now()/8000)%2===1)}t();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(t,1000)})();</script><style id="survey-rose-leftovers">
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.dot{border-color:#fff!important;background:rgba(255,255,255,.18)!important}
-html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.dot.on,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .on span.dot,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body [aria-pressed=true] span.dot{background:#a9466f!important;border-color:#a9466f!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.dot.on,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .on span.dot,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body [aria-pressed=true] span.dot{background:#a0225a!important;border-color:#a0225a!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.num{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #fff!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body .on span.num,html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body span.num.on{background:#fff!important}
 html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5) body :is(div.mrow.msc,span.pl,li,p.note,div.plan.ex){background-color:rgba(255,255,255,.45)!important;background-image:none!important}
 </style></body>
 </html>
+
+<style id="lv22-survey">
+/* Dec 22: same look as the site: petal satin backdrop, translucent header, glass cards, #a0225a type */
+html:not(#q1):not(#q2){background:#f6d3e1!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body{background:transparent!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;height:auto!important;z-index:-1!important;pointer-events:none!important;background:linear-gradient(rgba(251,232,241,.2),rgba(251,232,241,.2)),#f6d3e1 url(img/hero_bd_w_petal.webp) center/cover no-repeat!important}
+@media(max-width:860px){html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body::before{background:linear-gradient(rgba(251,232,241,.2),rgba(251,232,241,.2)),#f6d3e1 url(img/hero_bd_m_petal.webp) center/cover no-repeat!important}}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body header.top{background:rgba(248,222,233,.84)!important;-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);border-bottom:1px solid rgba(255,255,255,.45)!important;box-shadow:0 8px 24px -20px rgba(169,70,111,.35)!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body header.top .logo img{height:48px!important;width:auto!important;margin:-6px 0!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body header.top .tabs :is(a,button,span){font:600 13.5px/1 "Instrument Sans","Helvetica Neue",Arial,sans-serif!important;background:none!important;box-shadow:none!important;border:0!important;padding:9px 9px!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body header.top .tabs :is(.on,[aria-current],[aria-selected=true]){box-shadow:inset 0 0 0 1.5px #fff!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body :is(.hero,.card){background:rgba(255,255,255,.42)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:26px!important;box-shadow:0 30px 60px -42px rgba(80,13,43,.45)!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body main :is(section,.q){background-image:none!important}
+html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body :is(h1,h2){font-weight:400!important;letter-spacing:-.02em!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body :is(main,.wrap,main>*:not(.hero):not(.card),.shead,.head){background:transparent!important;background-image:none!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body main>*:not(.hero):not(.card){box-shadow:none!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body figure:has(>img[src*=l_sticks]),html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body figure:has(>img[src*=l_gummyline]){background:#f8d4e1!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body .pick .ck{background:#a0225a!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body .pick[aria-pressed=true]{border-color:#a0225a!important}html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body img[src*=l_gummyline],html:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10) body img[src*=l_sticks]{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}
+</style></body></html>
